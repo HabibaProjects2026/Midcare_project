@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missed Dose - Rafiq Health</title>
+    <link rel="stylesheet" href="missed-dose.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="back-link" aria-label="Go back">←</a>
+            <span class="brand-pill">Rafiq Health</span>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- بطاقة الجرعة الفائتة -->
+        <section class="missed-hero">
+            <div class="alert-ring" aria-hidden="true">
+                <div class="alert-core">⚠️</div>
+            </div>
+
+            <span class="missed-badge">Missed Dose • 1h 25m Late</span>
+            <h1 id="missedMedName">Glucophage 500mg</h1>
+            <p class="missed-sub">Scheduled at 04:20 PM • 1 Tablet</p>
+        </section>
+
+        <!-- تفاصيل الموعد وحالة العلبة الذكية -->
+        <section class="details-card">
+            <div class="detail-row">
+                <span class="label">Original Time</span>
+                <strong class="value">04:20 PM</strong>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Smart Box Slot</span>
+                <span class="slot-pill" id="slotState">Slot 2 • Unopened</span>
+            </div>
+
+            <div class="detail-row vertical">
+                <span class="label">Safety Guidance</span>
+                <p class="guidance-text">
+                    If it is close to your next scheduled dose, skip the missed one and do not double the dose unless your doctor advises otherwise.
+                </p>
+            </div>
+        </section>
+
+        <!-- رسالة استجابة المستخدم -->
+        <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
+
+        <!-- أزرار التصرف مع الجرعة الفائتة -->
+        <div class="actions-stack">
+            <button type="button" class="btn-take-now" id="takeNowBtn">
+                ✓ Take Missed Dose Now
+            </button>
+
+            <div class="row-actions">
+                <button type="button" class="btn-skip-dose" id="skipDoseBtn">
+                    Skip Dose
+                </button>
+                <a href="#" class="btn-ask-doctor" id="askDoctorBtn">
+                    💬 Ask Doctor
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const takeNowBtn = document.getElementById('takeNowBtn');
+        const skipDoseBtn = document.getElementById('skipDoseBtn');
+        const actionFeedback = document.getElementById('actionFeedback');
+        const slotState = document.getElementById('slotState');
+
+        takeNowBtn.addEventListener('click', () => {
+            actionFeedback.textContent = 'Late dose recorded as taken. Smart Box Slot 2 updated.';
+            actionFeedback.className = 'action-feedback success';
+            slotState.textContent = 'Slot 2 • Taken Late ✓';
+        });
+
+        skipDoseBtn.addEventListener('click', () => {
+            actionFeedback.textContent = 'Missed dose marked as skipped. Next scheduled dose remains unchanged.';
+            actionFeedback.className = 'action-feedback warning';
+            slotState.textContent = 'Slot 2 • Skipped';
+        });
+    </script>
+
+</body>
+</html>
