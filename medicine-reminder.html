@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminder - Rafiq Health</title>
+    <link rel="stylesheet" href="medicine-reminder.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="close-btn" aria-label="Close reminder">✕</a>
+            <span class="brand-pill">Rafiq Health</span>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- بطاقة التذكير الرئيسية -->
+        <section class="reminder-hero">
+            <div class="pulse-ring" aria-hidden="true">
+                <div class="pill-core">💊</div>
+            </div>
+
+            <span class="time-badge" id="reminderTimeBadge">Time for your dose • 08:00 PM</span>
+            <h1 id="reminderMedName">Glucophage 500mg</h1>
+            <p class="dose-sub" id="reminderDoseInfo">1 Tablet • Take with dinner</p>
+        </section>
+
+        <!-- تفاصيل الجرعة وحالة العلبة الذكية -->
+        <section class="info-box">
+            <div class="info-row">
+                <span class="info-label">Smart Box Status</span>
+                <span class="slot-badge" id="boxStatusText">Slot 2 LED Active</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Meal Instruction</span>
+                <strong class="info-val">With Meal</strong>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Doctor Note</span>
+                <strong class="info-val">Drink a full glass of water</strong>
+            </div>
+        </section>
+
+        <!-- رسالة الحالة بعد الضغط على أحد الأزرار -->
+        <p class="status-feedback" id="feedbackText" aria-live="polite"></p>
+
+        <!-- أزرار الاستجابة للتذكير -->
+        <div class="actions-stack">
+            <button type="button" class="btn-taken" id="takenBtn">✓ Mark as Taken</button>
+
+            <div class="secondary-row">
+                <button type="button" class="btn-snooze" id="snoozeBtn">⏰ Snooze 10m</button>
+                <button type="button" class="btn-skip" id="skipBtn">Skip Dose</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const takenBtn = document.getElementById('takenBtn');
+        const snoozeBtn = document.getElementById('snoozeBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const feedbackText = document.getElementById('feedbackText');
+        const boxStatusText = document.getElementById('boxStatusText');
+
+        takenBtn.addEventListener('click', () => {
+            feedbackText.textContent = 'Great! Dose recorded as taken and Smart Box LED turned off.';
+            feedbackText.className = 'status-feedback success';
+            boxStatusText.textContent = 'Slot 2 Confirmed ✓';
+        });
+
+        snoozeBtn.addEventListener('click', () => {
+            feedbackText.textContent = 'Reminder snoozed for 10 minutes.';
+            feedbackText.className = 'status-feedback warning';
+        });
+
+        skipBtn.addEventListener('click', () => {
+            feedbackText.textContent = 'Dose marked as skipped. Your doctor can view this in your log.';
+            feedbackText.className = 'status-feedback muted';
+            boxStatusText.textContent = 'Slot 2 Skipped';
+        });
+    </script>
+
+</body>
+</html>
