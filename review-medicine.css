@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 740px;
+    background-color: #f8fafc;
+    border-radius: 34px;
+    padding: 24px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #f1f5f9;
+}
+
+.top-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.edit-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #38a169;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: #ecfdf5;
+}
+
+.edit-link:hover {
+    background-color: #d1fae5;
+}
+
+/* كارت ملخص الدواء */
+.med-summary-card {
+    background: linear-gradient(155deg, #6ee7b7 0%, #48bb78 100%);
+    border-radius: 22px;
+    padding: 20px 18px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 24px rgba(72, 187, 120, 0.25);
+}
+
+.med-badge-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.status-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.med-summary-card h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.med-summary-card p {
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+/* كارت التفاصيل */
+.details-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 6px 16px;
+    margin-bottom: 14px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.value.highlight {
+    color: #2f855a;
+    background-color: #ecfdf5;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.days-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.days-preview span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2f855a;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 4px 9px;
+    border-radius: 8px;
+}
+
+.notes-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #475569;
+    background-color: #f8fafc;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+/* ملاحظة المراجعة */
+.helper-note {
+    font-size: 11px;
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+/* أزرار التحكم */
+.actions-group {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+}
+
+.secondary-btn,
+.primary-btn {
+    text-align: center;
+    padding: 13px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.secondary-btn:hover {
+    background-color: #f1f5f9;
+}
+
+.primary-btn {
+    background-color: #4fd18b;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(72, 187, 120, 0.28);
+}
+
+.primary-btn:hover {
+    background-color: #38b273;
+    transform: translateY(-1px);
+  }
