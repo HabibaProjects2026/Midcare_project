@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.auth-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 740px;
+    background-color: #ffffff;
+    border-radius: 34px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر العلوي */
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.back-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    color: #334155;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #e2e8f0;
+}
+
+.brand-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #38a169;
+    background-color: #ecfdf5;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+/* العنوان والتحويل لتسجيل الدخول */
+.auth-intro {
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.switch-auth {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.switch-auth a {
+    color: #48bb78;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch-auth a:hover {
+    text-decoration: underline;
+}
+
+/* حقول الإدخال */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #48bb78;
+    background-color: #ffffff;
+}
+
+/* زر إنشاء الحساب */
+.submit-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4fd18b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(72, 187, 120, 0.28);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #38b273;
+    transform: translateY(-1px);
+}
+
+/* ملاحظة الشروط والأحكام */
+.terms-note {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+.terms-note a {
+    color: #48bb78;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-note a:hover {
+    text-decoration: underline;
+}
