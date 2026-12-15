@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Schedule - Rafiq Health</title>
+    <link rel="stylesheet" href="medicine-schedule.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="add-medicine.html" class="back-link" aria-label="Go back">←</a>
+            <h1>Set Dose Times</h1>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- ملخص الدواء الجاري ضبط مواعيده -->
+        <section class="med-banner">
+            <div class="med-icon" aria-hidden="true">💊</div>
+            <div class="med-info">
+                <h2 id="targetMedName">Glucophage 500mg</h2>
+                <p>1 Tablet per dose • Smart Box Reminder</p>
+            </div>
+        </section>
+
+        <!-- اختيار نظام التكرار السريع -->
+        <section class="section-block">
+            <h3>Frequency Preset</h3>
+            <div class="preset-row" id="presetRow">
+                <button type="button" class="preset-btn active" data-doses="2">Twice Daily (2)</button>
+                <button type="button" class="preset-btn" data-doses="3">Three Times (3)</button>
+                <button type="button" class="preset-btn" data-doses="1">Once Daily (1)</button>
+            </div>
+        </section>
+
+        <!-- قائمة مواعيد الجرعات -->
+        <section class="section-block">
+            <div class="section-head">
+                <h3>Daily Dose Times</h3>
+                <button type="button" class="add-time-btn" id="addTimeBtn">+ Add Time</button>
+            </div>
+
+            <div class="times-list" id="timesList">
+                <div class="time-card">
+                    <div class="dose-meta">
+                        <span class="dose-label">Dose 1 • Morning</span>
+                        <small>Slot 1 • Before Breakfast</small>
+                    </div>
+                    <div class="time-controls">
+                        <input type="time" class="dose-time-input" value="08:00">
+                        <button type="button" class="remove-btn" aria-label="Remove dose" title="Remove">✕</button>
+                    </div>
+                </div>
+
+                <div class="time-card">
+                    <div class="dose-meta">
+                        <span class="dose-label">Dose 2 • Evening</span>
+                        <small>Slot 1 • With Dinner</small>
+                    </div>
+                    <div class="time-controls">
+                        <input type="time" class="dose-time-input" value="20:00">
+                        <button type="button" class="remove-btn" aria-label="Remove dose" title="Remove">✕</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إعدادات التنبيه والعلبة الذكية -->
+        <section class="reminder-card">
+            <div class="reminder-row">
+                <label for="remindBefore">Remind Before Dose</label>
+                <select id="remindBefore" name="remindBefore">
+                    <option value="0">At exact time</option>
+                    <option value="5">5 minutes before</option>
+                    <option value="10" selected>10 minutes before</option>
+                    <option value="15">15 minutes before</option>
+                    <option value="30">30 minutes before</option>
+                </select>
+            </div>
+
+            <div class="reminder-row">
+                <label for="boxAlert">Smart Box LED & Buzzer</label>
+                <input type="checkbox" id="boxAlert" class="toggle-check" checked>
+            </div>
+        </section>
+
+        <!-- أزرار الحفظ -->
+        <div class="actions-group">
+            <a href="review-medicine.html" class="primary-btn" id="saveScheduleBtn">Save Schedule</a>
+        </div>
+    </main>
+
+    <script>
+        const timesList = document.getElementById('timesList');
+        const addTimeBtn = document.getElementById('addTimeBtn');
+        const presetButtons = document.querySelectorAll('.preset-btn');
+
+        // لو اسم الدواء مبعوت في الرابط
+        const params = new URLSearchParams(window.location.search);
+        const passedName = params.get('medName');
+        if (passedName) {
+            document.getElementById('targetMedName').textContent = passedName;
+        }
+
+        function refreshDoseLabels() {
+            const cards = timesList.querySelectorAll('.time-card');
+            cards.forEach((card, index) => {
+                const label = card.querySelector('.dose-label');
+                label.textContent = `Dose ${index + 1}`;
+            });
+        }
+
+        function attachRemoveEvent(card) {
+            const removeBtn = card.querySelector('.remove-btn');
+            removeBtn.addEventListener('click', () => {
+                if (timesList.children.length > 1) {
+                    card.remove();
+                    refreshDoseLabels();
+                }
+            });
+        }
+
+        function createTimeCard(timeValue, subtitleText = 'Custom Dose Time') {
+            const doseNumber = timesList.children.length + 1;
+            const card = document.createElement('div');
+            card.className = 'time-card';
+            card.innerHTML = `
+                <div class="dose-meta">
+                    <span class="dose-label">Dose ${doseNumber}</span>
+                    <small>${subtitleText}</small>
+                </div>
+                <div class="time-controls">
+                    <input type="time" class="dose-time-input" value="${timeValue}">
+                    <button type="button" class="remove-btn" aria-label="Remove dose" title="Remove">✕</button>
+                </div>
+            `;
+            attachRemoveEvent(card);
+            return card;
+        }
+
+        // تفعيل أزرار الحذف المبدئية
+        timesList.querySelectorAll('.time-card').forEach(attachRemoveEvent);
+
+        // إضافة موعد جديد
+        addTimeBtn.addEventListener('click', () => {
+            timesList.appendChild(createTimeCard('14:00', 'Afternoon Dose'));
+            refreshDoseLabels();
+        });
+
+        // تطبيق الأنماط الجاهزة لعدد الجرعات
+        const presetSchedules = {
+            1: [{ time: '09:00', sub: 'Morning Dose' }],
+            2: [
+                { time: '08:00', sub: 'Morning Dose' },
+                { time: '20:00', sub: 'Evening Dose' }
+            ],
+            3: [
+                { time: '08:00', sub: 'Morning Dose' },
+                { time: '14:00', sub: 'Afternoon Dose' },
+                { time: '21:00', sub: 'Night Dose' }
+            ]
+        };
+
+        presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presetButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const count = parseInt(btn.dataset.doses, 10);
+                timesList.innerHTML = '';
+                presetSchedules[count].forEach(item => {
+                    timesList.appendChild(createTimeCard(item.time, item.sub));
+                });
+                refreshDoseLabels();
+            });
+        });
+    </script>
+
+</body>
+</html>
