@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Rafiq Health</title>
+    <link rel="stylesheet" href="doctor-dashboard.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <div class="doc-greeting">
+                <p class="sub-text">Doctor Portal</p>
+                <h1>Dr. Ahmed Mansour</h1>
+            </div>
+            <button type="button" class="alert-btn" aria-label="Doctor alerts">
+                🔔
+                <span class="alert-dot"></span>
+            </button>
+        </header>
+
+        <!-- كارت إحصائيات المتابعة -->
+        <section class="overview-card">
+            <div class="stat-item">
+                <strong>24</strong>
+                <span>Active Patients</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat-item">
+                <strong>91%</strong>
+                <span>Avg. Adherence</span>
+            </div>
+            <div class="divider"></div>
+            <div class="stat-item">
+                <strong id="pendingCount">2</strong>
+                <span>Pending Requests</span>
+            </div>
+        </section>
+
+        <!-- قسم طلبات تغيير الجرعة الواردة -->
+        <section class="section-block">
+            <div class="section-head">
+                <h3>Dose Change Requests</h3>
+                <span class="count-pill" id="reqBadge">2 New</span>
+            </div>
+
+            <div class="request-card" id="doseReqCard">
+                <div class="req-top">
+                    <div>
+                        <h4>Habiba Khaled</h4>
+                        <p>Glucophage 500mg → <strong>250mg</strong></p>
+                    </div>
+                    <span class="priority-tag">Normal</span>
+                </div>
+                <p class="req-reason">Reason: Mild stomach upset after evening dose.</p>
+                <div class="req-actions" id="reqActions">
+                    <button type="button" class="btn-approve" id="approveBtn">✓ Approve</button>
+                    <button type="button" class="btn-decline" id="declineBtn">✕ Decline</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- قائمة المرضى وحالة الالتزام -->
+        <section class="section-block">
+            <div class="section-head">
+                <h3>Monitored Patients</h3>
+                <a href="#">View All</a>
+            </div>
+
+            <div class="patients-list">
+                <article class="patient-card">
+                    <div class="patient-avatar">HK</div>
+                    <div class="patient-info">
+                        <h4>Habiba Khaled</h4>
+                        <p>Diabetes Type 2 • Smart Box Connected</p>
+                    </div>
+                    <span class="adherence-pill high">94%</span>
+                </article>
+
+                <article class="patient-card">
+                    <div class="patient-avatar warn">MS</div>
+                    <div class="patient-info">
+                        <h4>Mahmoud Samy</h4>
+                        <p>Hypertension • Missed 1 dose today</p>
+                    </div>
+                    <span class="adherence-pill mid">76%</span>
+                </article>
+
+                <article class="patient-card">
+                    <div class="patient-avatar">NA</div>
+                    <div class="patient-info">
+                        <h4>Noura Adel</h4>
+                        <p>Cardiac Care • All doses on time</p>
+                    </div>
+                    <span class="adherence-pill high">98%</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- شريط التنقل السفلي للطبيب -->
+        <nav class="bottom-nav" aria-label="Doctor Navigation">
+            <a href="doctor-dashboard.html" class="nav-item active">
+                <span>🏥</span>
+                <small>Overview</small>
+            </a>
+            <a href="#" class="nav-item">
+                <span>👥</span>
+                <small>Patients</small>
+            </a>
+            <a href="#" class="nav-item">
+                <span>📩</span>
+                <small>Requests</small>
+            </a>
+            <a href="doctor-login.html" class="nav-item">
+                <span>🚪</span>
+                <small>Logout</small>
+            </a>
+        </nav>
+    </main>
+
+    <script>
+        const approveBtn = document.getElementById('approveBtn');
+        const declineBtn = document.getElementById('declineBtn');
+        const reqActions = document.getElementById('reqActions');
+        const pendingCount = document.getElementById('pendingCount');
+        const reqBadge = document.getElementById('reqBadge');
+
+        function resolveRequest(statusText, statusClass) {
+            reqActions.innerHTML = `<span class="resolved-badge ${statusClass}">${statusText}</span>`;
+            pendingCount.textContent = '1';
+            reqBadge.textContent = '1 Remaining';
+        }
+
+        approveBtn.addEventListener('click', () => {
+            resolveRequest('✓ Approved & Updated Patient Schedule', 'approved');
+        });
+
+        declineBtn.addEventListener('click', () => {
+            resolveRequest('✕ Declined • Kept Current Dose', 'declined');
+        });
+    </script>
+
+</body>
+  </html>
+  
