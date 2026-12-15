@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Sent - Rafiq Health</title>
+    <link rel="stylesheet" href="request-sent.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="close-btn" aria-label="Close screen">✕</a>
+            <span class="brand-pill">Rafiq Health</span>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- أيقونة ورسالة نجاح الإرسال -->
+        <section class="success-hero">
+            <div class="check-ring" aria-hidden="true">
+                <div class="check-core">✓</div>
+            </div>
+
+            <span class="status-badge">Pending Doctor Review</span>
+            <h1>Request Sent!</h1>
+            <p class="subtitle">
+                Your dose change request has been sent to <strong>Dr. Ahmed Mansour</strong>.
+            </p>
+        </section>
+
+        <!-- ملخص الطلب المرسل -->
+        <section class="summary-card">
+            <div class="summary-row">
+                <span class="label">Medicine</span>
+                <strong class="value" id="sentMed">Glucophage 500mg</strong>
+            </div>
+
+            <div class="summary-row">
+                <span class="label">Requested Dose</span>
+                <strong class="value highlight" id="sentDose">1/2 Tablet (250mg)</strong>
+            </div>
+
+            <div class="summary-row">
+                <span class="label">Priority</span>
+                <strong class="value" id="sentPriority">Normal</strong>
+            </div>
+
+            <div class="summary-row">
+                <span class="label">Reference ID</span>
+                <span class="ref-code">#REQ-2048</span>
+            </div>
+        </section>
+
+        <!-- ملاحظة للمريض -->
+        <p class="info-note">
+            Keep following your current prescribed schedule until your doctor approves the update.
+        </p>
+
+        <!-- أزرار الانتقال -->
+        <div class="actions-stack">
+            <a href="patient-dashboard.html" class="primary-btn">Back to Home</a>
+            <a href="medication-log.html" class="secondary-btn">View Medication Log</a>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const medNames = {
+            glucophage: 'Glucophage 500mg',
+            concor: 'Concor 5mg',
+            omega: 'Omega 3 Plus'
+        };
+
+        const targetMed = params.get('targetMed');
+        const requestedDose = params.get('requestedDose');
+        const priority = params.get('priority');
+
+        if (targetMed && medNames[targetMed]) {
+            document.getElementById('sentMed').textContent = medNames[targetMed];
+        }
+
+        if (requestedDose && requestedDose.trim() !== '') {
+            document.getElementById('sentDose').textContent = requestedDose.trim();
+        }
+
+        if (priority && priority.trim() !== '') {
+            document.getElementById('sentPriority').textContent = priority.trim();
+        }
+    </script>
+
+</body>
+</html>
