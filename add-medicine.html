@@ -236,5 +236,53 @@
       document.getElementById('photoPreview').style.display = 'none';
     });
   </script>
+  <section id="saved-medicines-section" style="max-width: 520px; margin: 20px auto; padding: 16px; background: #ffffff; border-radius: 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h2 style="margin: 0; font-size: 18px;">Saved Medicines</h2>
+    <a href="add-medicine.html" style="text-decoration: none; background: #198754; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;">+ Add Medicine</a>
+  </div>
+  <div id="medicinesList"></div>
+</section>
+
+<script>
+  function renderSavedMedicines() {
+    const container = document.getElementById('medicinesList');
+    const medicines = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
+
+    if (!medicines.length) {
+      container.innerHTML = '<p style="color: #64748b; font-size: 14px; margin: 8px 0;">No medicines added yet. Click "+ Add Medicine" to add one.</p>';
+      return;
+    }
+
+    container.innerHTML = medicines.map(med => `
+      <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+        <div>
+          <div style="font-weight: 700; font-size: 15px; color: #0f172a;">${escapeHtml(med.name)} <span style="font-weight: 500; color: #198754;">(${escapeHtml(med.dose)})</span></div>
+          <div style="font-size: 13px; color: #475569; margin-top: 4px;">
+            ${escapeHtml(med.frequency)} &bull; Time: ${escapeHtml(med.time)}
+            ${med.hasPhoto ? ' &bull; Photo attached' : ''}
+          </div>
+          ${med.notes ? `<div style="font-size: 12px; color: #64748b; margin-top: 4px;">Note: ${escapeHtml(med.notes)}</div>` : ''}
+        </div>
+        <button type="button" onclick="deleteMedicine(${med.id})" style="background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;">Delete</button>
+      </div>
+    `).join('');
+  }
+
+  function deleteMedicine(id) {
+    const medicines = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
+    const updated = medicines.filter(item => item.id !== id);
+    localStorage.setItem('rafiq_medicines', JSON.stringify(updated));
+    renderSavedMedicines();
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text || '';
+    return div.innerHTML;
+  }
+
+  document.addEventListener('DOMContentLoaded', renderSavedMedicines);
+</script>
 </body>
 </html>
