@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 760px;
+    background-color: #f8fafc;
+    border-radius: 34px;
+    padding: 24px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.back-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #f1f5f9;
+}
+
+.top-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.spacer {
+    width: 36px;
+}
+
+/* كارت الطبيب */
+.doctor-banner {
+    background: linear-gradient(135deg, #6ee7b7 0%, #48bb78 100%);
+    border-radius: 20px;
+    padding: 14px 16px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 22px rgba(72, 187, 120, 0.24);
+}
+
+.doc-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.mini-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.doc-meta h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.doc-meta p {
+    font-size: 11px;
+    opacity: 0.95;
+    margin-top: 2px;
+}
+
+/* الفورم */
+.change-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 12.5px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.input-group input[readonly] {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+}
+
+.input-group textarea {
+    resize: none;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #48bb78;
+}
+
+/* أزرار الأولوية */
+.priority-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.priority-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.priority-btn.active {
+    background-color: #ecfdf5;
+    border-color: #48bb78;
+    color: #2f855a;
+}
+
+.submit-status {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.submit-status.success {
+    color: #16a34a;
+}
+
+.submit-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #4fd18b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(72, 187, 120, 0.28);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #38b273;
+    transform: translateY(-1px);
+}
