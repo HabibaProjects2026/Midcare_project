@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Dose - Rafiq Health</title>
+    <link rel="stylesheet" href="confirm-dose.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="back-link" aria-label="Go back">←</a>
+            <h1>Confirm Medication</h1>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- كارت الدواء الجاري تأكيده -->
+        <section class="dose-summary-card">
+            <div class="dose-badge-icon" aria-hidden="true">💊</div>
+            <span class="time-pill">Scheduled • 08:00 PM</span>
+            <h2 id="medTitle">Glucophage 500mg</h2>
+            <p id="medSubtitle">1 Tablet • With Dinner</p>
+        </section>
+
+        <!-- تفاصيل التأكيد -->
+        <form class="confirm-form" id="confirmDoseForm" action="patient-dashboard.html" method="get">
+            <div class="detail-box">
+                <div class="detail-row">
+                    <span class="label">Actual Time Taken</span>
+                    <input type="time" id="takenTime" name="takenTime" value="20:03" required>
+                </div>
+
+                <div class="detail-row">
+                    <span class="label">Smart Box Slot</span>
+                    <span class="slot-tag" id="slotStatus">Slot 2 • Opened ✓</span>
+                </div>
+            </div>
+
+            <!-- اختيار طريقة التأكيد -->
+            <div class="input-group">
+                <label>Confirmation Method</label>
+                <div class="method-options">
+                    <button type="button" class="method-btn active" data-method="Smart Box">
+                        📦 Smart Box
+                    </button>
+                    <button type="button" class="method-btn" data-method="Manual">
+                        ✋ Manual Entry
+                    </button>
+                </div>
+            </div>
+
+            <!-- حالة المريض بعد الجرعة -->
+            <div class="input-group">
+                <label for="feelingStatus">How are you feeling?</label>
+                <select id="feelingStatus" name="feelingStatus">
+                    <option value="normal" selected>Normal / No side effects</option>
+                    <option value="mild_symptom">Mild discomfort or nausea</option>
+                    <option value="drowsy">Slightly drowsy</option>
+                </select>
+            </div>
+
+            <!-- ملاحظة إضافية -->
+            <div class="input-group">
+                <label for="doseNote">Note for Log / Doctor (Optional)</label>
+                <textarea id="doseNote" name="doseNote" rows="2" placeholder="e.g., Taken right after meal with water"></textarea>
+            </div>
+
+            <p class="confirm-msg" id="confirmMsg" aria-live="polite"></p>
+
+            <button type="submit" class="submit-btn" id="confirmDoseBtn">
+                ✓ Confirm Dose Taken
+            </button>
+        </form>
+    </main>
+
+    <script>
+        const methodButtons = document.querySelectorAll('.method-btn');
+        const slotStatus = document.getElementById('slotStatus');
+        const form = document.getElementById('confirmDoseForm');
+        const confirmMsg = document.getElementById('confirmMsg');
+
+        let selectedMethod = 'Smart Box';
+
+        methodButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                methodButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedMethod = btn.dataset.method;
+
+                if (selectedMethod === 'Smart Box') {
+                    slotStatus.textContent = 'Slot 2 • Opened ✓';
+                } else {
+                    slotStatus.textContent = 'Slot 2 • Logged Manually';
+                }
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            confirmMsg.textContent = `Dose confirmed via ${selectedMethod}. Updating your daily progress...`;
+            confirmMsg.className = 'confirm-msg success';
+
+            setTimeout(() => {
+                window.location.href = 'patient-dashboard.html';
+            }, 900);
+        });
+    </script>
+
+</body>
+</html>
