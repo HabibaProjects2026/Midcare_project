@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Medicine - Rafiq Health</title>
+    <link rel="stylesheet" href="add-medicine.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="back-link" aria-label="Go back">←</a>
+            <h1>Add New Medicine</h1>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- فورم إضافة الدواء -->
+        <form class="med-form" id="addMedForm" action="patient-dashboard.html" method="get">
+            
+            <div class="input-group">
+                <label for="medName">Medicine Name</label>
+                <input type="text" id="medName" name="medName" placeholder="e.g., Panadol Extra, Concor" required>
+            </div>
+
+            <div class="row-2">
+                <div class="input-group">
+                    <label for="dosage">Dosage</label>
+                    <input type="text" id="dosage" name="dosage" placeholder="e.g., 1 Tablet" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="boxSlot">Smart Box Slot</label>
+                    <select id="boxSlot" name="boxSlot">
+                        <option value="none">No Box (Manual)</option>
+                        <option value="slot1">Slot 1</option>
+                        <option value="slot2">Slot 2</option>
+                        <option value="slot3">Slot 3</option>
+                        <option value="slot4">Slot 4</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row-2">
+                <div class="input-group">
+                    <label for="medTime">Time</label>
+                    <input type="time" id="medTime" name="medTime" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="mealTiming">Meal Instruction</label>
+                    <select id="mealTiming" name="mealTiming" required>
+                        <option value="before">Before Meal</option>
+                        <option value="with">With Meal</option>
+                        <option value="after" selected>After Meal</option>
+                        <option value="anytime">Anytime</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- اختيار أيام الأسبوع -->
+            <div class="input-group">
+                <label>Repeat Days</label>
+                <div class="days-selector" id="daysSelector">
+                    <button type="button" class="day-chip active" data-day="Sat">Sat</button>
+                    <button type="button" class="day-chip active" data-day="Sun">Sun</button>
+                    <button type="button" class="day-chip active" data-day="Mon">Mon</button>
+                    <button type="button" class="day-chip active" data-day="Tue">Tue</button>
+                    <button type="button" class="day-chip active" data-day="Wed">Wed</button>
+                    <button type="button" class="day-chip active" data-day="Thu">Thu</button>
+                    <button type="button" class="day-chip active" data-day="Fri">Fri</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="notes">Notes (Optional)</label>
+                <textarea id="notes" name="notes" rows="2" placeholder="e.g., Drink plenty of water with this pill"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Medicine</button>
+        </form>
+    </main>
+
+    <script>
+        // تفعيل وإلغاء تحديد أيام الأسبوع عند الضغط عليها
+        const dayChips = document.querySelectorAll('.day-chip');
+        dayChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chip.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
