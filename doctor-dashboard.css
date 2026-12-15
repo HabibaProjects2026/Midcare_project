@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 760px;
+    background-color: #f8fafc;
+    border-radius: 34px;
+    padding: 24px 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.sub-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #38a169;
+}
+
+.doc-greeting h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.alert-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.alert-dot {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ef4444;
+}
+
+/* كارت الإحصائيات العلوي */
+.overview-card {
+    background: linear-gradient(135deg, #6ee7b7 0%, #48bb78 100%);
+    border-radius: 22px;
+    padding: 16px 14px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 24px rgba(72, 187, 120, 0.25);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.stat-item span {
+    font-size: 11px;
+    opacity: 0.95;
+}
+
+.divider {
+    width: 1px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* الأقسام */
+.section-block {
+    margin-bottom: 16px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.section-head h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.section-head a {
+    font-size: 12px;
+    font-weight: 600;
+    color: #38a169;
+    text-decoration: none;
+}
+
+.count-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2f855a;
+    background-color: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+/* كارت طلب تغيير الجرعة */
+.request-card {
+    background-color: #ffffff;
+    border: 1px solid #a7f3d0;
+    border-radius: 18px;
+    padding: 13px 14px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+
+.req-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.req-top h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.req-top p {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.priority-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #2f855a;
+    background-color: #ecfdf5;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.req-reason {
+    font-size: 11.5px;
+    color: #64748b;
+    background-color: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.req-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn-approve,
+.btn-decline {
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-approve {
+    border: none;
+    background-color: #4fd18b;
+    color: #ffffff;
+}
+
+.btn-approve:hover {
+    background-color: #38b273;
+}
+
+.btn-decline {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.btn-decline:hover {
+    background-color: #fee2e2;
+}
+
+.resolved-badge {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 9px;
+}
+
+.resolved-badge.approved {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.resolved-badge.declined {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* قائمة المرضى */
+.patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.patient-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.patient-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #ecfdf5;
+    color: #2f855a;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.patient-avatar.warn {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.patient-info {
+    flex: 1;
+}
+
+.patient-info h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.patient-info p {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.adherence-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.adherence-pill.high {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.adherence-pill.mid {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* شريط التنقل السفلي */
+.bottom-nav {
+    margin-top: auto;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.nav-item small {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-item.active {
+    color: #38a169;
+}
