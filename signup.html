@@ -1,91 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Account - Rafiq Health</title>
-    <link rel="stylesheet" href="signup.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Rafiq Health</title>
+  <link rel="stylesheet" href="signup.css">
 </head>
 <body>
+  <main class="auth-screen">
+    <header class="auth-header">
+      <a href="index.html" class="back-link" aria-label="Go back">←</a>
+      <span class="brand-badge">Rafiq Health</span>
+    </header>
 
-    <main class="auth-screen">
-        <header class="auth-header">
-            <a href="index.html" class="back-link" aria-label="Go back">←</a>
-            <span class="brand-badge">Rafiq Health</span>
-        </header>
+    <section class="auth-intro">
+      <h1>Create an Account</h1>
+      <p class="switch-auth">
+        Already have an account? <a href="login.html">Log In</a>
+      </p>
+    </section>
 
-        <section class="auth-intro">
-            <h1>Create an Account</h1>
-            <p class="switch-auth">
-                Already have an account? <a href="login.html">Log In</a>
-            </p>
-        </section>
+    <form class="signup-form" id="signupForm" method="get">
+      <div class="input-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+      </div>
 
-        <form class="signup-form" id="signupForm" action="patient-dashboard.html" method="get">
-            <div class="input-group">
-                <label for="fullname">Full Name</label>
-                <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
-            </div>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter email address" required>
+      </div>
 
-            <div class="input-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Enter email address" required>
-            </div>
+      <div class="input-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+      </div>
 
-            <div class="input-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
-            </div>
+      <div class="input-group">
+        <label for="role">Account Type</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+      </div>
 
-            <div class="input-group">
-                <label for="role">Account Type</label>
-                <select id="role" name="role" required>
-                    <option value="" disabled selected>Select your role</option>
-                    <option value="patient">Patient</option>
-                    <option value="doctor">Doctor</option>
-                </select>
-            </div>
+      <div class="input-group">
+        <label for="password">Create Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" minlength="6" required>
+      </div>
 
-            <div class="input-group">
-                <label for="password">Create Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter password" minlength="6" required>
-            </div>
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+      </div>
 
-            <div class="input-group">
-                <label for="confirmPassword">Confirm Password</label>
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
-            </div>
+      <button type="submit" class="submit-btn">Create Account</button>
+    </form>
 
-            <button type="submit" class="submit-btn">Create Account</button>
-        </form>
+    <footer class="terms-note">
+      <p>
+        By signing up for Rafiq Health, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+    </footer>
+  </main>
 
-        <footer class="terms-note">
-            <p>
-                By signing up for Rafiq Health, you agree to our
-                <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
-            </p>
-        </footer>
-    </main>
+  <script>
+    const form = document.getElementById('signupForm');
+    const role = document.getElementById('role');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
 
-    <script>
-        const form = document.getElementById('signupForm');
-        const password = document.getElementById('password');
-        const confirmPassword = document.getElementById('confirmPassword');
+    form.addEventListener('submit', function (e) {
+      if (password.value !== confirmPassword.value) {
+        e.preventDefault();
+        confirmPassword.setCustomValidity('Passwords do not match.');
+        confirmPassword.reportValidity();
+        return;
+      }
 
-        form.addEventListener('submit', function (e) {
-            if (password.value !== confirmPassword.value) {
-                e.preventDefault();
-                confirmPassword.setCustomValidity('Passwords do not match.');
-                confirmPassword.reportValidity();
-            } else {
-                confirmPassword.setCustomValidity('');
-            }
-        });
+      confirmPassword.setCustomValidity('');
+      e.preventDefault();
 
-        confirmPassword.addEventListener('input', function () {
-            confirmPassword.setCustomValidity('');
-        });
-    </script>
+      if (role.value === 'doctor') {
+        window.location.href = 'doctor-dashboard.html';
+      } else {
+        window.location.href = 'patient-dashboard.html';
+      }
+    });
 
+    confirmPassword.addEventListener('input', function () {
+      confirmPassword.setCustomValidity('');
+    });
+  </script>
 </body>
 </html>
