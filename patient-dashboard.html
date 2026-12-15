@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Home - Rafiq Health</title>
+    <link rel="stylesheet" href="patient-dashboard.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <div class="user-greeting">
+                <p class="welcome-sub">Good Evening,</p>
+                <h1>Habiba Khaled</h1>
+            </div>
+            <button type="button" class="notif-btn" aria-label="Notifications">
+                🔔
+                <span class="notif-dot"></span>
+            </button>
+        </header>
+
+        <!-- كارت ملخص الالتزام بالدواء اليوم -->
+        <section class="progress-card">
+            <div class="progress-info">
+                <span class="badge">Today's Progress</span>
+                <h2>2 of 3 Doses Taken</h2>
+                <p>Next dose: <strong>Glucophage</strong> at 8:00 PM</p>
+            </div>
+            <div class="progress-circle">
+                <span>67%</span>
+            </div>
+        </section>
+
+        <!-- جدول أدوية اليوم -->
+        <section class="section-block">
+            <div class="section-head">
+                <h3>Today's Medicines</h3>
+                <a href="#">See All</a>
+            </div>
+
+            <div class="med-list">
+                <!-- دواء تم أخذه -->
+                <div class="med-card taken">
+                    <div class="med-icon">💊</div>
+                    <div class="med-details">
+                        <h4>Concor 5mg</h4>
+                        <p>1 Tablet • After Breakfast (9:00 AM)</p>
+                    </div>
+                    <span class="status-pill done">Taken ✓</span>
+                </div>
+
+                <!-- دواء قادم -->
+                <div class="med-card upcoming" id="nextDoseCard">
+                    <div class="med-icon">🕒</div>
+                    <div class="med-details">
+                        <h4>Glucophage 500mg</h4>
+                        <p>1 Tablet • With Dinner (8:00 PM)</p>
+                    </div>
+                    <button type="button" class="take-btn" id="markTakenBtn">Take</button>
+                </div>
+
+                <!-- دواء ليلي -->
+                <div class="med-card">
+                    <div class="med-icon">🌙</div>
+                    <div class="med-details">
+                        <h4>Omega 3 Plus</h4>
+                        <p>1 Capsule • Before Sleep (11:00 PM)</p>
+                    </div>
+                    <span class="status-pill pending">11:00 PM</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- كارت الطبيب المتابع -->
+        <section class="section-block">
+            <div class="section-head">
+                <h3>Your Doctor</h3>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doc-avatar">🩺</div>
+                <div class="doc-info">
+                    <h4>Dr. Ahmed Mansour</h4>
+                    <p>Internal Medicine & Chronic Care</p>
+                </div>
+                <a href="#" class="chat-btn" aria-label="Message Doctor">💬</a>
+            </div>
+        </section>
+
+        <!-- شريط التنقل السفلي -->
+        <nav class="bottom-nav" aria-label="Main Navigation">
+            <a href="patient-dashboard.html" class="nav-item active">
+                <span>🏠</span>
+                <small>Home</small>
+            </a>
+            <a href="#" class="nav-item">
+                <span>💊</span>
+                <small>Meds</small>
+            </a>
+            <a href="#" class="nav-item">
+                <span>📊</span>
+                <small>Reports</small>
+            </a>
+            <a href="#" class="nav-item">
+                <span>👤</span>
+                <small>Profile</small>
+            </a>
+        </nav>
+    </main>
+
+    <script>
+        const takeBtn = document.getElementById('markTakenBtn');
+        const nextCard = document.getElementById('nextDoseCard');
+
+        takeBtn.addEventListener('click', function () {
+            nextCard.classList.remove('upcoming');
+            nextCard.classList.add('taken');
+            takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
+        });
+    </script>
+
+</body>
+</html>
