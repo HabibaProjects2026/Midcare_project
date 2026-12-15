@@ -114,7 +114,7 @@
         const takeBtn = document.getElementById('markTakenBtn');
         const nextCard = document.getElementById('nextDoseCard');
 
-        takeBtn.addEventListener('click', function () {
+        if(takeBtn).addEventListener('click', function () {
             nextCard.classList.remove('upcoming');
             nextCard.classList.add('taken');
             takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
