@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Dose Change - Rafiq Health</title>
+    <link rel="stylesheet" href="request-dose-change.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="patient-dashboard.html" class="back-link" aria-label="Go back">←</a>
+            <h1>Request Dose Change</h1>
+            <span class="spacer"></span>
+        </header>
+
+        <!-- كارت الطبيب المستلم للطلب -->
+        <section class="doctor-banner">
+            <div class="doc-avatar" aria-hidden="true">🩺</div>
+            <div class="doc-meta">
+                <span class="mini-label">Sending to</span>
+                <h2>Dr. Ahmed Mansour</h2>
+                <p>Internal Medicine • Usually replies within 24h</p>
+            </div>
+        </section>
+
+        <!-- فورم طلب تغيير الجرعة -->
+        <form class="change-form" id="doseChangeForm" action="patient-dashboard.html" method="get">
+            <div class="input-group">
+                <label for="targetMed">Select Medicine</label>
+                <select id="targetMed" name="targetMed" required>
+                    <option value="glucophage" selected>Glucophage 500mg (Current: 1 Tablet • 2x/day)</option>
+                    <option value="concor">Concor 5mg (Current: 1 Tablet • 1x/day)</option>
+                    <option value="omega">Omega 3 Plus (Current: 1 Capsule • 1x/day)</option>
+                </select>
+            </div>
+
+            <div class="row-2">
+                <div class="input-group">
+                    <label for="currentDose">Current Dose</label>
+                    <input type="text" id="currentDose" name="currentDose" value="1 Tablet (500mg)" readonly>
+                </div>
+
+                <div class="input-group">
+                    <label for="requestedDose">Requested Dose</label>
+                    <input type="text" id="requestedDose" name="requestedDose" placeholder="e.g., 1/2 Tablet or 250mg" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="changeReason">Reason for Change</label>
+                <select id="changeReason" name="changeReason" required>
+                    <option value="" disabled selected>Select a reason</option>
+                    <option value="side_effects">Side effects (e.g., stomach upset, dizziness)</option>
+                    <option value="symptoms_change">Change in symptoms or daily readings</option>
+                    <option value="timing_issue">Difficulty with current meal/dose timing</option>
+                    <option value="other">Other reason</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="urgency">Request Priority</label>
+                <div class="priority-row">
+                    <button type="button" class="priority-btn active" data-priority="Normal">Normal</button>
+                    <button type="button" class="priority-btn" data-priority="Soon">Needs Review Soon</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="detailsNote">Details for Your Doctor</label>
+                <textarea id="detailsNote" name="detailsNote" rows="2" placeholder="Describe what you're experiencing or why you request this adjustment..." required></textarea>
+            </div>
+
+            <p class="submit-status" id="submitStatus" aria-live="polite"></p>
+
+            <button type="submit" class="submit-btn">Send Request to Doctor</button>
+        </form>
+    </main>
+
+    <script>
+        const targetMed = document.getElementById('targetMed');
+        const currentDose = document.getElementById('currentDose');
+        const priorityButtons = document.querySelectorAll('.priority-btn');
+        const form = document.getElementById('doseChangeForm');
+        const submitStatus = document.getElementById('submitStatus');
+
+        const currentDoseMap = {
+            glucophage: '1 Tablet (500mg)',
+            concor: '1 Tablet (5mg)',
+            omega: '1 Capsule (1000mg)'
+        };
+
+        targetMed.addEventListener('change', () => {
+            currentDose.value = currentDoseMap[targetMed.value] || '1 Tablet';
+        });
+
+        let selectedPriority = 'Normal';
+        priorityButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                priorityButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedPriority = btn.dataset.priority;
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitStatus.textContent = `Request (${selectedPriority} priority) sent to Dr. Ahmed Mansour.`;
+            submitStatus.className = 'submit-status success';
+
+            setTimeout(() => {
+                window.location.href = 'patient-dashboard.html';
+            }, 950);
+        });
+    </script>
+
+</body>
+</html>
