@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Medicine - Rafiq Health</title>
+    <link rel="stylesheet" href="review-medicine.css">
+</head>
+<body>
+
+    <main class="app-screen">
+        <!-- الهيدر العلوي -->
+        <header class="top-header">
+            <a href="add-medicine.html" class="back-link" aria-label="Go back">←</a>
+            <h1>Review Medicine</h1>
+            <a href="add-medicine.html" class="edit-link">Edit</a>
+        </header>
+
+        <!-- كارت ملخص الدواء -->
+        <section class="med-summary-card">
+            <div class="med-badge-icon" aria-hidden="true">💊</div>
+            <span class="status-tag">Ready to Schedule</span>
+            <h2 id="revName">Glucophage 500mg</h2>
+            <p id="revDosage">1 Tablet • With Meal</p>
+        </section>
+
+        <!-- تفاصيل البيانات للمراجعة -->
+        <section class="details-card">
+            <div class="detail-row">
+                <span class="label">Schedule Time</span>
+                <strong class="value" id="revTime">08:00 PM</strong>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Meal Instruction</span>
+                <strong class="value" id="revMeal">With Meal</strong>
+            </div>
+
+            <div class="detail-row">
+                <span class="label">Smart Box Slot</span>
+                <strong class="value highlight" id="revSlot">Slot 2</strong>
+            </div>
+
+            <div class="detail-row vertical">
+                <span class="label">Repeat Days</span>
+                <div class="days-preview" id="revDays">
+                    <span>Sat</span>
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                </div>
+            </div>
+
+            <div class="detail-row vertical">
+                <span class="label">Notes</span>
+                <p class="notes-text" id="revNotes">Take with dinner and a full glass of water.</p>
+            </div>
+        </section>
+
+        <!-- تنبيه بسيط -->
+        <p class="helper-note">
+            Please verify the dose, time, and smart box slot before confirming.
+        </p>
+
+        <!-- أزرار التأكيد والتعديل -->
+        <div class="actions-group">
+            <a href="add-medicine.html" class="secondary-btn">Edit Details</a>
+            <a href="patient-dashboard.html" class="primary-btn" id="confirmBtn">Confirm & Save</a>
+        </div>
+    </main>
+
+    <script>
+        // قراءة البيانات لو جاية من صفحة add-medicine.html عبر URL parameters
+        const params = new URLSearchParams(window.location.search);
+
+        const mealLabels = {
+            before: 'Before Meal',
+            with: 'With Meal',
+            after: 'After Meal',
+            anytime: 'Anytime'
+        };
+
+        const slotLabels = {
+            none: 'No Box (Manual)',
+            slot1: 'Slot 1',
+            slot2: 'Slot 2',
+            slot3: 'Slot 3',
+            slot4: 'Slot 4'
+        };
+
+        function formatTime12h(time24) {
+            if (!time24) return null;
+            const [hoursStr, minutes] = time24.split(':');
+            let hours = parseInt(hoursStr, 10);
+            const period = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            return `${String(hours).padStart(2, '0')}:${minutes} ${period}`;
+        }
+
+        const medName = params.get('medName');
+        const dosage = params.get('dosage');
+        const medTime = params.get('medTime');
+        const mealTiming = params.get('mealTiming');
+        const boxSlot = params.get('boxSlot');
+        const notes = params.get('notes');
+
+        if (medName) {
+            document.getElementById('revName').textContent = medName;
+        }
+
+        const mealText = mealTiming ? (mealLabels[mealTiming] || mealTiming) : 'With Meal';
+        if (dosage) {
+            document.getElementById('revDosage').textContent = `${dosage} • ${mealText}`;
+        } else if (mealTiming) {
+            document.getElementById('revDosage').textContent = mealText;
+        }
+
+        const formattedTime = formatTime12h(medTime);
+        if (formattedTime) {
+            document.getElementById('revTime').textContent = formattedTime;
+        }
+
+        if (mealTiming) {
+            document.getElementById('revMeal').textContent = mealText;
+        }
+
+        if (boxSlot) {
+            document.getElementById('revSlot').textContent = slotLabels[boxSlot] || boxSlot;
+        }
+
+        if (notes && notes.trim() !== '') {
+            document.getElementById('revNotes').textContent = notes.trim();
+        } else if (params.toString().length > 0) {
+            document.getElementById('revNotes').textContent = 'No additional notes.';
+        }
+    </script>
+
+</body>
+</html>
