@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 740px;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 38%);
+    border-radius: 34px;
+    padding: 24px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #f1f5f9;
+}
+
+.brand-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2f855a;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.spacer {
+    width: 36px;
+}
+
+/* الجزء الرئيسي للجرعة الفائتة */
+.missed-hero {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.alert-ring {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background-color: rgba(245, 158, 11, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alert-core {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 12px 24px rgba(245, 158, 11, 0.25);
+}
+
+.missed-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #b45309;
+    background-color: #fef3c7;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.missed-hero h1 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.missed-sub {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* كارت التفاصيل والإرشادات */
+.details-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 6px 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 10px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.slot-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b45309;
+    background-color: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.guidance-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #475569;
+    background-color: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+/* رسالة الحالة */
+.action-feedback {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    margin: 6px 0;
+}
+
+.action-feedback.success {
+    color: #16a34a;
+}
+
+.action-feedback.warning {
+    color: #d97706;
+}
+
+/* أزرار التحكم */
+.actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-take-now {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #4fd18b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(72, 187, 120, 0.28);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-take-now:hover {
+    background-color: #38b273;
+    transform: translateY(-1px);
+}
+
+.row-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-skip-dose,
+.btn-ask-doctor {
+    text-align: center;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-skip-dose {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.btn-skip-dose:hover {
+    background-color: #fee2e2;
+}
+
+.btn-ask-doctor {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #2f855a;
+}
+
+.btn-ask-doctor:hover {
+    background-color: #d1fae5;
+}
