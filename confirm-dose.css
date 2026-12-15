@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e9eef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app-screen {
+    width: 100%;
+    max-width: 390px;
+    min-height: 740px;
+    background-color: #f8fafc;
+    border-radius: 34px;
+    padding: 24px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #f1f5f9;
+}
+
+.top-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.spacer {
+    width: 36px;
+}
+
+/* كارت ملخص الجرعة */
+.dose-summary-card {
+    background: linear-gradient(155deg, #6ee7b7 0%, #48bb78 100%);
+    border-radius: 22px;
+    padding: 18px;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 24px rgba(72, 187, 120, 0.25);
+}
+
+.dose-badge-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.time-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+}
+
+.dose-summary-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.dose-summary-card p {
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+/* الفورم */
+.confirm-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.detail-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 4px 14px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 10px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.detail-row input[type="time"] {
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    outline: none;
+}
+
+.detail-row input[type="time"]:focus {
+    border-color: #48bb78;
+    background-color: #ffffff;
+}
+
+.slot-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2f855a;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.method-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.method-btn {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.method-btn.active {
+    background-color: #ecfdf5;
+    border-color: #48bb78;
+    color: #2f855a;
+}
+
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.input-group textarea {
+    resize: none;
+}
+
+.input-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #48bb78;
+}
+
+.confirm-msg {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.confirm-msg.success {
+    color: #16a34a;
+}
+
+.submit-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #4fd18b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(72, 187, 120, 0.28);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #38b273;
+    transform: translateY(-1px);
+}
