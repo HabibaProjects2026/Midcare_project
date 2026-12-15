@@ -1,96 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Medicine - Rafiq Health</title>
-    <link rel="stylesheet" href="add-medicine.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Medicine - Rafiq Health</title>
+  <link rel="stylesheet" href="add-medicine.css" />
+  <style>
+    .med-container {
+      max-width: 520px;
+      margin: 24px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .med-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .med-top a {
+      text-decoration: none;
+      color: #198754;
+      font-weight: 600;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      padding: 10px;
+      border: 1px solid #d0d7de;
+      background: #f6f8fa;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #198754;
+      color: #fff;
+      border-color: #198754;
+    }
+    .photo-box {
+      border: 2px dashed #9ec5fe;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .photo-preview {
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 10px;
+      margin-top: 12px;
+      display: none;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .save-btn {
+      width: 100%;
+      padding: 12px;
+      background: #198754;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    .status-msg.ok {
+      display: block;
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+  </style>
 </head>
 <body>
+  <main class="med-container">
+    <div class="med-top">
+      <a href="patient-dashboard.html">&larr; Dashboard</a>
+      <strong>Add Medicine</strong>
+    </div>
 
-    <main class="app-screen">
-        <!-- الهيدر العلوي -->
-        <header class="top-header">
-            <a href="patient-dashboard.html" class="back-link" aria-label="Go back">←</a>
-            <h1>Add New Medicine</h1>
-            <span class="spacer"></span>
-        </header>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="manualModeBtn" onclick="switchMode('manual')">
+        Manual + Dose
+      </button>
+      <button type="button" class="mode-btn" id="photoModeBtn" onclick="switchMode('photo')">
+        Photo + Details
+      </button>
+    </div>
 
-        <!-- فورم إضافة الدواء -->
-        <form class="med-form" id="addMedForm" action="patient-dashboard.html" method="get">
-            
-            <div class="input-group">
-                <label for="medName">Medicine Name</label>
-                <input type="text" id="medName" name="medName" placeholder="e.g., Panadol Extra, Concor" required>
-            </div>
+    <form id="medicineForm">
+      <div class="photo-box" id="photoSection" style="display: none;">
+        <label for="medPhoto" style="font-weight: 600; display: block; margin-bottom: 8px;">
+          Take or Upload Medicine Photo
+        </label>
+        <input
+          type="file"
+          id="medPhoto"
+          name="medPhoto"
+          accept="image/*"
+          capture="environment"
+        />
+        <img id="photoPreview" class="photo-preview" alt="Medicine preview" />
+      </div>
 
-            <div class="row-2">
-                <div class="input-group">
-                    <label for="dosage">Dosage</label>
-                    <input type="text" id="dosage" name="dosage" placeholder="e.g., 1 Tablet" required>
-                </div>
+      <div class="field">
+        <label for="medName">Medicine Name</label>
+        <input type="text" id="medName" name="medName" placeholder="e.g., Amoxicillin" required />
+      </div>
 
-                <div class="input-group">
-                    <label for="boxSlot">Smart Box Slot</label>
-                    <select id="boxSlot" name="boxSlot">
-                        <option value="none">No Box (Manual)</option>
-                        <option value="slot1">Slot 1</option>
-                        <option value="slot2">Slot 2</option>
-                        <option value="slot3">Slot 3</option>
-                        <option value="slot4">Slot 4</option>
-                    </select>
-                </div>
-            </div>
+      <div class="field">
+        <label for="medDose">Dose</label>
+        <input type="text" id="medDose" name="medDose" placeholder="e.g., 500 mg (1 tablet)" required />
+      </div>
 
-            <div class="row-2">
-                <div class="input-group">
-                    <label for="medTime">Time</label>
-                    <input type="time" id="medTime" name="medTime" required>
-                </div>
+      <div class="field">
+        <label for="medFrequency">Schedule / Frequency</label>
+        <select id="medFrequency" name="medFrequency" required>
+          <option value="" disabled selected>Select frequency</option>
+          <option value="Once daily">Once daily</option>
+          <option value="Twice daily (Every 12h)">Twice daily (Every 12h)</option>
+          <option value="Three times daily (Every 8h)">Three times daily (Every 8h)</option>
+          <option value="Before meals">Before meals</option>
+          <option value="After meals">After meals</option>
+        </select>
+      </div>
 
-                <div class="input-group">
-                    <label for="mealTiming">Meal Instruction</label>
-                    <select id="mealTiming" name="mealTiming" required>
-                        <option value="before">Before Meal</option>
-                        <option value="with">With Meal</option>
-                        <option value="after" selected>After Meal</option>
-                        <option value="anytime">Anytime</option>
-                    </select>
-                </div>
-            </div>
+      <div class="field">
+        <label for="medTime">First Reminder Time</label>
+        <input type="time" id="medTime" name="medTime" required />
+      </div>
 
-            <!-- اختيار أيام الأسبوع -->
-            <div class="input-group">
-                <label>Repeat Days</label>
-                <div class="days-selector" id="daysSelector">
-                    <button type="button" class="day-chip active" data-day="Sat">Sat</button>
-                    <button type="button" class="day-chip active" data-day="Sun">Sun</button>
-                    <button type="button" class="day-chip active" data-day="Mon">Mon</button>
-                    <button type="button" class="day-chip active" data-day="Tue">Tue</button>
-                    <button type="button" class="day-chip active" data-day="Wed">Wed</button>
-                    <button type="button" class="day-chip active" data-day="Thu">Thu</button>
-                    <button type="button" class="day-chip active" data-day="Fri">Fri</button>
-                </div>
-            </div>
+      <div class="field">
+        <label for="medNotes">Notes (Optional)</label>
+        <textarea id="medNotes" name="medNotes" rows="2" placeholder="Any extra instructions..."></textarea>
+      </div>
 
-            <div class="input-group">
-                <label for="notes">Notes (Optional)</label>
-                <textarea id="notes" name="notes" rows="2" placeholder="e.g., Drink plenty of water with this pill"></textarea>
-            </div>
+      <button type="submit" class="save-btn">Save Medicine</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+  </main>
 
-            <button type="submit" class="submit-btn">Save Medicine</button>
-        </form>
-    </main>
+  <script>
+    let currentPhotoData = null;
 
-    <script>
-        // تفعيل وإلغاء تحديد أيام الأسبوع عند الضغط عليها
-        const dayChips = document.querySelectorAll('.day-chip');
-        dayChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                chip.classList.toggle('active');
-            });
-        });
-    </script>
+    function switchMode(mode) {
+      const manualBtn = document.getElementById('manualModeBtn');
+      const photoBtn = document.getElementById('photoModeBtn');
+      const photoSection = document.getElementById('photoSection');
 
+      if (mode === 'photo') {
+        photoBtn.classList.add('active');
+        manualBtn.classList.remove('active');
+        photoSection.style.display = 'block';
+      } else {
+        manualBtn.classList.add('active');
+        photoBtn.classList.remove('active');
+        photoSection.style.display = 'none';
+      }
+    }
+
+    document.getElementById('medPhoto').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('photoPreview');
+
+      if (!file) {
+        currentPhotoData = null;
+        preview.style.display = 'none';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        currentPhotoData = event.target.result;
+        preview.src = currentPhotoData;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('medicineForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const medicine = {
+        id: Date.now(),
+        name: document.getElementById('medName').value.trim(),
+        dose: document.getElementById('medDose').value.trim(),
+        frequency: document.getElementById('medFrequency').value,
+        time: document.getElementById('medTime').value,
+        notes: document.getElementById('medNotes').value.trim(),
+        hasPhoto: Boolean(currentPhotoData)
+      };
+
+      const existing = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
+      existing.push(medicine);
+      localStorage.setItem('rafiq_medicines', JSON.stringify(existing));
+
+      const status = document.getElementById('statusMsg');
+      status.className = 'status-msg ok';
+      status.textContent = `Saved "${medicine.name}" (${medicine.dose}) successfully!`;
+
+      this.reset();
+      currentPhotoData = null;
+      document.getElementById('photoPreview').style.display = 'none';
+    });
+  </script>
 </body>
 </html>
