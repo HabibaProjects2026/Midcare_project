@@ -164,10 +164,52 @@
     </div>
   </div>
 
+  <!-- صفحة الشات وتصوير الروشتة أو إرسال دواء للدكتور -->
+  <div id="rafiqDoctorChatPage" style="display:none; position:fixed; inset:0; background:#f8fafc; z-index:100000; overflow-y:auto; padding:16px; box-sizing:border-box;">
+    <div style="max-width:420px; margin:0 auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; padding:16px; box-shadow:0 12px 32px rgba(15,23,42,0.1);">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #e2e8f0; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" id="closeDoctorChatBtn" style="background:#f1f5f9; border:none; border-radius:10px; padding:7px 11px; font-size:13px; font-weight:700; color:#0f172a; cursor:pointer;">← Back</button>
+          <div>
+            <h3 style="margin:0; font-size:16px; color:#0f172a;">Dr. Ahmed Mansour</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:#16a34a; font-weight:600;">Prescription &amp; Medicine Chat</p>
+          </div>
+        </div>
+        <span style="font-size:20px;">🩺</span>
+      </div>
+
+      <form id="doctorChatForm" style="display:flex; flex-direction:column; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:14px;">
+        <div>
+          <label for="chatMedOrRxInput" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Medicine Name or Prescription Title</label>
+          <input type="text" id="chatMedOrRxInput" placeholder="e.g. Augmentin 1g or New Prescription" required style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; box-sizing:border-box; background:#ffffff;">
+        </div>
+
+        <div>
+          <label for="chatMessageInput" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Write to Doctor (Dose / Notes)</label>
+          <textarea id="chatMessageInput" rows="2" placeholder="Write your message or dose details to the doctor..." style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; box-sizing:border-box; background:#ffffff; resize:vertical;"></textarea>
+        </div>
+
+        <div>
+          <label for="rxPhotoInput" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Capture or Upload Prescription Photo</label>
+          <input type="file" id="rxPhotoInput" accept="image/*" capture="environment" style="width:100%; font-size:12px; color:#475569; background:#ffffff; padding:8px; border:1px dashed #94a3b8; border-radius:10px; box-sizing:border-box;">
+          <div id="rxPreviewWrap" style="display:none; margin-top:8px;">
+            <img id="rxPreviewImg" alt="Prescription preview" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; border:1px solid #cbd5e1;">
+          </div>
+        </div>
+
+        <button type="submit" style="margin-top:4px; width:100%; background:#16a34a; color:#ffffff; border:none; border-radius:11px; padding:11px; font-size:14px; font-weight:700; cursor:pointer;">Send to Doctor</button>
+      </form>
+
+      <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:8px;">Sent Prescriptions &amp; Messages</div>
+      <div id="doctorChatMessagesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const PROFILE_KEY = 'rafiq_patient_profile_data';
       const MEDS_KEY = 'rafiq_medicines';
+      const CHAT_KEY = 'rafiq_doctor_chat_items_v1';
 
       const defaultProfile = {
         name: 'Habiba Khaled',
@@ -175,6 +217,8 @@
         gender: 'Female',
         diagnosis: 'Diabetes'
       };
+
+      let currentPhotoDataUrl = '';
 
       function escapeHtml(value) {
         const div = document.createElement('div');
@@ -237,8 +281,7 @@
                   '</div>' +
                   '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
                     escapeHtml(med.frequency) +
-                    ' &bull; ' +
-                    escapeHtml(med.time) +
+                    (med.time ? ' &bull; ' + escapeHtml(med.time) : '') +
                     (med.hasPhoto ? ' &bull; Photo' : '') +
                   '</div>' +
                   (med.notes
@@ -269,41 +312,7 @@
         syncGreetingName();
       });
 
-      document.addEventListener('click', function (e) {
-        const delBtn = e.target.closest('[data-delete-id]');
-        if (delBtn) {
-          const id = delBtn.getAttribute('data-delete-id');
-          let medicines = [];
-          try {
-            medicines = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
-          } catch (err) {
-            medicines = [];
-          }
-          const updated = medicines.filter(function (item) {
-            return String(item.id) !== String(id);
-          });
-          localStorage.setItem(MEDS_KEY, JSON.stringify(updated));
-          renderSavedMedicines();
-          return;
-        }
-
-        // فتح مودال Profile
-        const profileTrigger = e.target.closest('#navProfileBtn, a, button, .nav-item');
-        if (profileTrigger) {
-          const txt = (profileTrigger.textContent || '').trim().toLowerCase();
-          if (profileTrigger.id === 'navProfileBtn' || txt.includes('profile')) {
-            e.preventDefault();
-            openProfileModal();
-            return;
-          }
-          if (profileTrigger.id === 'navReportsBtn' || txt.includes('reports')) {
-            e.preventDefault();
-            openReportsModal();
-          }
-        }
-      });
-
-      // منطق مودال Profile
+      // مودال Profile
       const profileModal = document.getElementById('rafiqProfileModal');
       const closeProfileBtn = document.getElementById('closeRafiqProfile');
       const profileSummary = document.getElementById('rafiqProfileSummary');
@@ -359,7 +368,7 @@
         });
       }
 
-      // منطق مودال Reports
+      // مودال Reports
       const reportsModal = document.getElementById('rafiqReportsModal');
       const closeReportsBtn = document.getElementById('closeRafiqReports');
       const doneReportsBtn = document.getElementById('doneRafiqReports');
@@ -410,493 +419,10 @@
           if (e.target === reportsModal) closeReportsModal();
         });
       }
-    })();
-  </script>
-  <!-- قسم إرسال الروشتة أو الدواء للدكتور ومراجعة الموافقة -->
-<section id="rafiqPrescriptionApprovalSection" style="margin: 14px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);">
-  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
-    <div>
-      <h3 style="margin: 0; font-size: 16px; color: #0f172a;">Prescription &amp; Med Approval</h3>
-      <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">Send a medicine or prescription to Dr. Ahmed Mansour for review</p>
-    </div>
-    <button type="button" id="toggleApprovalFormBtn" style="background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">+ Send Request</button>
-  </div>
 
-  <!-- نموذج إرسال الروشتة / الدواء من المريض -->
-  <form id="patientApprovalForm" style="display: none; flex-direction: column; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px;">
-    <div>
-      <label for="approvalMedName" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Medicine / Prescription Title</label>
-      <input type="text" id="approvalMedName" placeholder="e.g. Januvia 50mg or Monthly Prescription" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
-    </div>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-      <div>
-        <label for="approvalDose" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Suggested Dose</label>
-        <input type="text" id="approvalDose" placeholder="e.g. 1 Tablet" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
-      </div>
-
-      <div>
-        <label for="approvalSchedule" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Timing / Frequency</label>
-        <input type="text" id="approvalSchedule" placeholder="e.g. Once daily • 9:00 AM" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
-      </div>
-    </div>
-
-    <div>
-      <label for="approvalPatientNote" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Prescription Details / Note for Doctor</label>
-      <input type="text" id="approvalPatientNote" placeholder="e.g. Attached lab note / asking if suitable with current meds" style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
-    </div>
-
-    <div style="display: flex; gap: 8px; margin-top: 2px;">
-      <button type="submit" style="flex: 1; background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer;">Send to Doctor</button>
-      <button type="button" id="cancelApprovalFormBtn" style="background: #e2e8f0; color: #334155; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; cursor: pointer;">Cancel</button>
-    </div>
-  </form>
-
-  <!-- قائمة الطلبات وحالة موافقة الدكتور -->
-  <div id="approvalRequestsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-</section>
-
-<script>
-  (function () {
-    const APPROVALS_KEY = 'rafiq_doctor_approvals';
-    const MEDS_KEY = 'rafiq_medicines';
-
-    const toggleFormBtn = document.getElementById('toggleApprovalFormBtn');
-    const cancelFormBtn = document.getElementById('cancelApprovalFormBtn');
-    const form = document.getElementById('patientApprovalForm');
-    const listEl = document.getElementById('approvalRequestsList');
-
-    const medNameInput = document.getElementById('approvalMedName');
-    const doseInput = document.getElementById('approvalDose');
-    const scheduleInput = document.getElementById('approvalSchedule');
-    const noteInput = document.getElementById('approvalPatientNote');
-
-    function escapeSafe(val) {
-      const div = document.createElement('div');
-      div.textContent = val == null ? '' : String(val);
-      return div.innerHTML;
-    }
-
-    function getApprovals() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(APPROVALS_KEY) || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveApprovals(items) {
-      localStorage.setItem(APPROVALS_KEY, JSON.stringify(items));
-    }
-
-    function getStatusBadge(status) {
-      if (status === 'Approved') {
-        return '<span style="background:#dcfce7; color:#166534; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Approved by Doctor ✓</span>';
-      }
-      if (status === 'Rejected') {
-        return '<span style="background:#fee2e2; color:#991b1b; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Rejected by Doctor ✕</span>';
-      }
-      return '<span style="background:#fef3c7; color:#92400e; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Pending Doctor Review</span>';
-    }
-
-    function addApprovedMedicineToDashboard(item) {
-      let meds = [];
-      try {
-        meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
-        if (!Array.isArray(meds)) meds = [];
-      } catch (e) {
-        meds = [];
-      }
-
-      const parts = (item.schedule || '').split('•');
-      const frequency = (parts[0] || 'Once daily').trim();
-      const time = (parts[1] || '09:00 AM').trim();
-
-      meds.push({
-        id: Date.now(),
-        name: item.title,
-        dose: item.dose || '1 Tablet',
-        frequency: frequency,
-        time: time,
-        notes: item.doctorNote ? 'Doctor approved: ' + item.doctorNote : 'Approved by Dr. Ahmed Mansour',
-        hasPhoto: false
-      });
-
-      localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
-
-      // تحديث عرض الأدوية في الصفحة فوراً لو الدالة موجودة
-      if (typeof window.location !== 'undefined') {
-        const container = document.getElementById('customMedicinesContainer');
-        if (container) {
-          const newCard = document.createElement('div');
-          newCard.style.cssText = 'background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;';
-          newCard.innerHTML =
-            '<div>' +
-              '<div style="font-weight:700; font-size:14px; color:#0f172a;">' +
-                escapeSafe(item.title) +
-                ' <span style="font-weight:600; color:#198754;">(' + escapeSafe(item.dose || '1 Tablet') + ')</span>' +
-              '</div>' +
-              '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
-                escapeSafe(frequency) + ' &bull; ' + escapeSafe(time) +
-              '</div>' +
-              '<div style="font-size:11px; color:#166534; margin-top:2px;">Approved by Dr. Ahmed Mansour</div>' +
-            '</div>';
-          container.appendChild(newCard);
-        }
-      }
-    }
-
-    function renderApprovals() {
-      if (!listEl) return;
-      const items = getApprovals();
-
-      if (items.length === 0) {
-        listEl.innerHTML =
-          '<div style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; padding:12px; text-align:center; font-size:12px; color:#64748b;">' +
-            'No prescriptions or medicine requests sent yet. Click <strong>+ Send Request</strong> to send one to your doctor.' +
-          '</div>';
-        return;
-      }
-
-      listEl.innerHTML = items
-        .map(function (item) {
-          const doctorControls =
-            item.status === 'Pending'
-              ? '<div style="display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">' +
-                  '<button type="button" data-approve-id="' + escapeSafe(item.id) + '" style="flex:1; background:#16a34a; color:#ffffff; border:none; border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Doctor: Approve ✓</button>' +
-                  '<button type="button" data-reject-id="' + escapeSafe(item.id) + '" style="flex:1; background:#fee2e2; color:#b91c1c; border:none; border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Doctor: Reject ✕</button>' +
-                '</div>'
-              : '';
-
-          const addToMedsBtn =
-            item.status === 'Approved' && !item.addedToMeds
-              ? '<div style="margin-top:8px;">' +
-                  '<button type="button" data-add-med-id="' + escapeSafe(item.id) + '" style="background:#0f172a; color:#ffffff; border:none; border-radius:9px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer;">+ Add Approved Med to Dashboard</button>' +
-                '</div>'
-              : item.addedToMeds
-                ? '<div style="margin-top:6px; font-size:11px; color:#15803d; font-weight:600;">Added to your dashboard medicines ✓</div>'
-                : '';
-
-          return (
-            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px;">' +
-              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
-                '<div>' +
-                  '<div style="font-weight:700; font-size:14px; color:#0f172a;">' + escapeSafe(item.title) + '</div>' +
-                  '<div style="font-size:12px; color:#475569; margin-top:2px;">' +
-                    escapeSafe(item.dose) + ' &bull; ' + escapeSafe(item.schedule) +
-                  '</div>' +
-                '</div>' +
-                getStatusBadge(item.status) +
-              '</div>' +
-              (item.patientNote
-                ? '<div style="font-size:12px; color:#475569; margin-top:6px;"><strong>Patient Note:</strong> ' + escapeSafe(item.patientNote) + '</div>'
-                : '') +
-              (item.doctorNote
-                ? '<div style="font-size:12px; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:9px; padding:7px 10px; margin-top:6px;"><strong>Doctor Response:</strong> ' + escapeSafe(item.doctorNote) + '</div>'
-                : '') +
-              doctorControls +
-              addToMedsBtn +
-            '</div>'
-          );
-        })
-        .join('');
-    }
-
-    // وضع القسم فوق شريط التنقل السفلي تلقائياً
-    function placeSectionAboveNav() {
-      const section = document.getElementById('rafiqPrescriptionApprovalSection');
-      const mainEl = document.querySelector('main');
-      const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
-      if (section && mainEl) {
-        if (navEl) {
-          mainEl.insertBefore(section, navEl);
-        } else {
-          mainEl.appendChild(section);
-        }
-      }
-    }
-
-    if (toggleFormBtn && form) {
-      toggleFormBtn.addEventListener('click', function () {
-        const isHidden = form.style.display === 'none' || !form.style.display;
-        form.style.display = isHidden ? 'flex' : 'none';
-      });
-    }
-
-    if (cancelFormBtn && form) {
-      cancelFormBtn.addEventListener('click', function () {
-        form.reset();
-        form.style.display = 'none';
-      });
-    }
-
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const title = medNameInput ? medNameInput.value.trim() : '';
-        if (!title) return;
-
-        const items = getApprovals();
-        items.unshift({
-          id: String(Date.now()),
-          title: title,
-          dose: doseInput ? doseInput.value.trim() || '1 Tablet' : '1 Tablet',
-          schedule: scheduleInput ? scheduleInput.value.trim() || 'Once daily • 09:00 AM' : 'Once daily • 09:00 AM',
-          patientNote: noteInput ? noteInput.value.trim() : '',
-          status: 'Pending',
-          doctorNote: '',
-          addedToMeds: false
-        });
-
-        saveApprovals(items);
-        form.reset();
-        form.style.display = 'none';
-        renderApprovals();
-      });
-    }
-
-    document.addEventListener('click', function (e) {
-      const approveBtn = e.target.closest('[data-approve-id]');
-      if (approveBtn) {
-        const id = approveBtn.getAttribute('data-approve-id');
-        const note = window.prompt('Add a doctor approval note (optional):', 'Approved. Please follow the dose schedule.');
-        const items = getApprovals().map(function (item) {
-          if (String(item.id) === String(id)) {
-            return Object.assign({}, item, {
-              status: 'Approved',
-              doctorNote: note != null && note.trim() ? note.trim() : 'Approved by doctor.'
-            });
-          }
-          return item;
-        });
-        saveApprovals(items);
-        renderApprovals();
-        return;
-      }
-
-      const rejectBtn = e.target.closest('[data-reject-id]');
-      if (rejectBtn) {
-        const id = rejectBtn.getAttribute('data-reject-id');
-        const note = window.prompt('Add a reason or note for rejection (optional):', 'Not recommended right now. Please consult before taking.');
-        const items = getApprovals().map(function (item) {
-          if (String(item.id) === String(id)) {
-            return Object.assign({}, item, {
-              status: 'Rejected',
-              doctorNote: note != null && note.trim() ? note.trim() : 'Rejected by doctor.'
-            });
-          }
-          return item;
-        });
-        saveApprovals(items);
-        renderApprovals();
-        return;
-      }
-
-      const addMedBtn = e.target.closest('[data-add-med-id]');
-      if (addMedBtn) {
-        const id = addMedBtn.getAttribute('data-add-med-id');
-        const items = getApprovals();
-        const target = items.find(function (item) {
-          return String(item.id) === String(id);
-        });
-        if (target) {
-          addApprovedMedicineToDashboard(target);
-          const updated = items.map(function (item) {
-            if (String(item.id) === String(id)) {
-              return Object.assign({}, item, { addedToMeds: true });
-            }
-            return item;
-          });
-          saveApprovals(updated);
-          renderApprovals();
-        }
-      }
-    });
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () {
-        placeSectionAboveNav();
-        renderApprovals();
-      });
-    } else {
-      placeSectionAboveNav();
-      renderApprovals();
-    }
-  })();
-</script>
-  <!-- كارت إرسال روشتة أو دواء للدكتور -->
-<div id="docApprovalBox" style="max-width: 390px; margin: 12px auto 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; font-family: sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.06);">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-    <strong style="font-size:15px; color:#0f172a;">Doctor Approval (Rx / Med)</strong>
-    <button type="button" id="openRxFormBtn" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">+ Send</button>
-  </div>
-
-  <form id="rxApprovalForm" style="display:none; flex-direction:column; gap:8px; margin-bottom:10px; background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
-    <input type="text" id="rxMedName" placeholder="Medicine or Prescription name" required style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
-    <input type="text" id="rxDoseTime" placeholder="Dose & Time (e.g. 1 tab - 9:00 AM)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
-    <input type="text" id="rxNote" placeholder="Note for doctor (optional)" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
-    <button type="submit" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-size:13px; font-weight:bold; cursor:pointer;">Send to Doctor</button>
-  </form>
-
-  <div id="rxRequestsContainer" style="display:flex; flex-direction:column; gap:8px; font-size:12px;"></div>
-</div>
-
-<script>
-  try {
-    (function () {
-      const KEY = 'rafiq_rx_approvals_v1';
-      const MEDS_KEY = 'rafiq_medicines';
-
-      const openBtn = document.getElementById('openRxFormBtn');
-      const form = document.getElementById('rxApprovalForm');
-      const list = document.getElementById('rxRequestsContainer');
-      const box = document.getElementById('docApprovalBox');
-
-      // حط الكارت فوق الشريط السفلي لو موجود
-      const nav = document.querySelector('nav.bottom-nav');
-      if (box && nav && nav.parentNode) {
-        nav.parentNode.insertBefore(box, nav);
-      }
-
-      function esc(s) {
-        const d = document.createElement('div');
-        d.textContent = s == null ? '' : String(s);
-        return d.innerHTML;
-      }
-
-      function readItems() {
-        try {
-          const data = JSON.parse(localStorage.getItem(KEY) || '[]');
-          return Array.isArray(data) ? data : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function writeItems(arr) {
-        localStorage.setItem(KEY, JSON.stringify(arr));
-      }
-
-      function render() {
-        if (!list) return;
-        const items = readItems();
-        if (!items.length) {
-          list.innerHTML = '<div style="color:#64748b; text-align:center; padding:6px;">No requests yet. Tap + Send.</div>';
-          return;
-        }
-
-        list.innerHTML = items.map(function (it) {
-          let badge = '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:99px; font-weight:bold;">Pending</span>';
-          if (it.status === 'Approved') {
-            badge = '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:99px; font-weight:bold;">Approved ✓</span>';
-          } else if (it.status === 'Rejected') {
-            badge = '<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:99px; font-weight:bold;">Rejected ✕</span>';
-          }
-
-          const actions = it.status === 'Pending'
-            ? '<div style="display:flex; gap:6px; margin-top:8px;">' +
-                '<button type="button" data-act="approve" data-id="' + esc(it.id) + '" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:7px; padding:6px; font-weight:bold; cursor:pointer;">Approve</button>' +
-                '<button type="button" data-act="reject" data-id="' + esc(it.id) + '" style="flex:1; background:#dc2626; color:#fff; border:none; border-radius:7px; padding:6px; font-weight:bold; cursor:pointer;">Reject</button>' +
-              '</div>'
-            : '';
-
-          const addBtn = (it.status === 'Approved' && !it.added)
-            ? '<button type="button" data-act="addmed" data-id="' + esc(it.id) + '" style="margin-top:6px; background:#0f172a; color:#fff; border:none; border-radius:7px; padding:6px 10px; font-size:11px; cursor:pointer;">+ Add to Meds</button>'
-            : (it.added ? '<div style="color:#15803d; font-size:11px; margin-top:4px;">Added to Meds ✓</div>' : '');
-
-          return (
-            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px;">' +
-              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
-                '<strong style="color:#0f172a; font-size:13px;">' + esc(it.name) + '</strong>' +
-                badge +
-              '</div>' +
-              '<div style="color:#475569; margin-top:3px;">' + esc(it.doseTime) + '</div>' +
-              (it.note ? '<div style="color:#334155; margin-top:3px;">Note: ' + esc(it.note) + '</div>' : '') +
-              (it.docReply ? '<div style="color:#0f172a; background:#fff; padding:5px 8px; border-radius:6px; margin-top:5px; border:1px solid #e2e8f0;">Doctor: ' + esc(it.docReply) + '</div>' : '') +
-              actions +
-              addBtn +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      if (openBtn && form) {
-        openBtn.addEventListener('click', function () {
-          form.style.display = (form.style.display === 'none' || !form.style.display) ? 'flex' : 'none';
-        });
-      }
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const name = document.getElementById('rxMedName').value.trim();
-          const doseTime = document.getElementById('rxDoseTime').value.trim();
-          const note = document.getElementById('rxNote').value.trim();
-          if (!name) return;
-
-          const items = readItems();
-          items.unshift({
-            id: String(Date.now()),
-            name: name,
-            doseTime: doseTime || 'Once daily',
-            note: note,
-            status: 'Pending',
-            docReply: '',
-            added: false
-          });
-          writeItems(items);
-          form.reset();
-          form.style.display = 'none';
-          render();
-        });
-      }
-
-      document.addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-act]');
-        if (!btn) return;
-        const act = btn.getAttribute('data-act');
-        const id = btn.getAttribute('data-id');
-        const items = readItems();
-        const idx = items.findIndex(function (x) { return String(x.id) === String(id); });
-        if (idx === -1) return;
-
-        if (act === 'approve') {
-          const reply = window.prompt('Doctor note (optional):', 'Approved');
-          items[idx].status = 'Approved';
-          items[idx].docReply = (reply && reply.trim()) ? reply.trim() : 'Approved';
-          writeItems(items);
-          render();
-        } else if (act === 'reject') {
-          const reply = window.prompt('Reason for rejection (optional):', 'Not suitable right now');
-          items[idx].status = 'Rejected';
-          items[idx].docReply = (reply && reply.trim()) ? reply.trim() : 'Rejected';
-          writeItems(items);
-          render();
-        } else if (act === 'addmed') {
-          try {
-            const meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
-            meds.push({
-              id: Date.now(),
-              name: items[idx].name,
-              dose: items[idx].doseTime,
-              frequency: 'Doctor Approved',
-              time: '',
-              notes: items[idx].docReply || 'Approved by doctor',
-              hasPhoto: false
-            });
-            localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
-          } catch (err) {}
-          items[idx].added = true;
-          writeItems(items);
-          render();
-          location.reload();
-        }
-      });
-
-      render();
-    })();
-  } catch (err) {}
-</script>
-</body>
-</html>
+      // صفحة الشات وتصوير الروشتة أو إرسال دواء للدكتور
+      const chatPage = document.getElementById('rafiqDoctorChatPage');
+      const closeChatBtn = document.getElementById('closeDoctorChatBtn');
+      const chatForm = document.getElementById('doctorChatForm');
+      const chatMedInput = document.getElementById('chatMedOrRxInput');
+      const chatMsgInput = document.getElementById('ch
