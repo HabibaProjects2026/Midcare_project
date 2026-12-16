@@ -412,5 +412,318 @@
       }
     })();
   </script>
+  <!-- قسم إرسال الروشتة أو الدواء للدكتور ومراجعة الموافقة -->
+<section id="rafiqPrescriptionApprovalSection" style="margin: 14px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+    <div>
+      <h3 style="margin: 0; font-size: 16px; color: #0f172a;">Prescription &amp; Med Approval</h3>
+      <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">Send a medicine or prescription to Dr. Ahmed Mansour for review</p>
+    </div>
+    <button type="button" id="toggleApprovalFormBtn" style="background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">+ Send Request</button>
+  </div>
+
+  <!-- نموذج إرسال الروشتة / الدواء من المريض -->
+  <form id="patientApprovalForm" style="display: none; flex-direction: column; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px;">
+    <div>
+      <label for="approvalMedName" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Medicine / Prescription Title</label>
+      <input type="text" id="approvalMedName" placeholder="e.g. Januvia 50mg or Monthly Prescription" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+      <div>
+        <label for="approvalDose" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Suggested Dose</label>
+        <input type="text" id="approvalDose" placeholder="e.g. 1 Tablet" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
+      </div>
+
+      <div>
+        <label for="approvalSchedule" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Timing / Frequency</label>
+        <input type="text" id="approvalSchedule" placeholder="e.g. Once daily • 9:00 AM" required style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
+      </div>
+    </div>
+
+    <div>
+      <label for="approvalPatientNote" style="display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px;">Prescription Details / Note for Doctor</label>
+      <input type="text" id="approvalPatientNote" placeholder="e.g. Attached lab note / asking if suitable with current meds" style="width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box; background: #ffffff;">
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-top: 2px;">
+      <button type="submit" style="flex: 1; background: #16a34a; color: #ffffff; border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer;">Send to Doctor</button>
+      <button type="button" id="cancelApprovalFormBtn" style="background: #e2e8f0; color: #334155; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; cursor: pointer;">Cancel</button>
+    </div>
+  </form>
+
+  <!-- قائمة الطلبات وحالة موافقة الدكتور -->
+  <div id="approvalRequestsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+</section>
+
+<script>
+  (function () {
+    const APPROVALS_KEY = 'rafiq_doctor_approvals';
+    const MEDS_KEY = 'rafiq_medicines';
+
+    const toggleFormBtn = document.getElementById('toggleApprovalFormBtn');
+    const cancelFormBtn = document.getElementById('cancelApprovalFormBtn');
+    const form = document.getElementById('patientApprovalForm');
+    const listEl = document.getElementById('approvalRequestsList');
+
+    const medNameInput = document.getElementById('approvalMedName');
+    const doseInput = document.getElementById('approvalDose');
+    const scheduleInput = document.getElementById('approvalSchedule');
+    const noteInput = document.getElementById('approvalPatientNote');
+
+    function escapeSafe(val) {
+      const div = document.createElement('div');
+      div.textContent = val == null ? '' : String(val);
+      return div.innerHTML;
+    }
+
+    function getApprovals() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(APPROVALS_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveApprovals(items) {
+      localStorage.setItem(APPROVALS_KEY, JSON.stringify(items));
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'Approved') {
+        return '<span style="background:#dcfce7; color:#166534; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Approved by Doctor ✓</span>';
+      }
+      if (status === 'Rejected') {
+        return '<span style="background:#fee2e2; color:#991b1b; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Rejected by Doctor ✕</span>';
+      }
+      return '<span style="background:#fef3c7; color:#92400e; font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px;">Pending Doctor Review</span>';
+    }
+
+    function addApprovedMedicineToDashboard(item) {
+      let meds = [];
+      try {
+        meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+        if (!Array.isArray(meds)) meds = [];
+      } catch (e) {
+        meds = [];
+      }
+
+      const parts = (item.schedule || '').split('•');
+      const frequency = (parts[0] || 'Once daily').trim();
+      const time = (parts[1] || '09:00 AM').trim();
+
+      meds.push({
+        id: Date.now(),
+        name: item.title,
+        dose: item.dose || '1 Tablet',
+        frequency: frequency,
+        time: time,
+        notes: item.doctorNote ? 'Doctor approved: ' + item.doctorNote : 'Approved by Dr. Ahmed Mansour',
+        hasPhoto: false
+      });
+
+      localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
+
+      // تحديث عرض الأدوية في الصفحة فوراً لو الدالة موجودة
+      if (typeof window.location !== 'undefined') {
+        const container = document.getElementById('customMedicinesContainer');
+        if (container) {
+          const newCard = document.createElement('div');
+          newCard.style.cssText = 'background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;';
+          newCard.innerHTML =
+            '<div>' +
+              '<div style="font-weight:700; font-size:14px; color:#0f172a;">' +
+                escapeSafe(item.title) +
+                ' <span style="font-weight:600; color:#198754;">(' + escapeSafe(item.dose || '1 Tablet') + ')</span>' +
+              '</div>' +
+              '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
+                escapeSafe(frequency) + ' &bull; ' + escapeSafe(time) +
+              '</div>' +
+              '<div style="font-size:11px; color:#166534; margin-top:2px;">Approved by Dr. Ahmed Mansour</div>' +
+            '</div>';
+          container.appendChild(newCard);
+        }
+      }
+    }
+
+    function renderApprovals() {
+      if (!listEl) return;
+      const items = getApprovals();
+
+      if (items.length === 0) {
+        listEl.innerHTML =
+          '<div style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; padding:12px; text-align:center; font-size:12px; color:#64748b;">' +
+            'No prescriptions or medicine requests sent yet. Click <strong>+ Send Request</strong> to send one to your doctor.' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map(function (item) {
+          const doctorControls =
+            item.status === 'Pending'
+              ? '<div style="display:flex; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">' +
+                  '<button type="button" data-approve-id="' + escapeSafe(item.id) + '" style="flex:1; background:#16a34a; color:#ffffff; border:none; border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Doctor: Approve ✓</button>' +
+                  '<button type="button" data-reject-id="' + escapeSafe(item.id) + '" style="flex:1; background:#fee2e2; color:#b91c1c; border:none; border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Doctor: Reject ✕</button>' +
+                '</div>'
+              : '';
+
+          const addToMedsBtn =
+            item.status === 'Approved' && !item.addedToMeds
+              ? '<div style="margin-top:8px;">' +
+                  '<button type="button" data-add-med-id="' + escapeSafe(item.id) + '" style="background:#0f172a; color:#ffffff; border:none; border-radius:9px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer;">+ Add Approved Med to Dashboard</button>' +
+                '</div>'
+              : item.addedToMeds
+                ? '<div style="margin-top:6px; font-size:11px; color:#15803d; font-weight:600;">Added to your dashboard medicines ✓</div>'
+                : '';
+
+          return (
+            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                '<div>' +
+                  '<div style="font-weight:700; font-size:14px; color:#0f172a;">' + escapeSafe(item.title) + '</div>' +
+                  '<div style="font-size:12px; color:#475569; margin-top:2px;">' +
+                    escapeSafe(item.dose) + ' &bull; ' + escapeSafe(item.schedule) +
+                  '</div>' +
+                '</div>' +
+                getStatusBadge(item.status) +
+              '</div>' +
+              (item.patientNote
+                ? '<div style="font-size:12px; color:#475569; margin-top:6px;"><strong>Patient Note:</strong> ' + escapeSafe(item.patientNote) + '</div>'
+                : '') +
+              (item.doctorNote
+                ? '<div style="font-size:12px; color:#0f172a; background:#ffffff; border:1px solid #e2e8f0; border-radius:9px; padding:7px 10px; margin-top:6px;"><strong>Doctor Response:</strong> ' + escapeSafe(item.doctorNote) + '</div>'
+                : '') +
+              doctorControls +
+              addToMedsBtn +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    // وضع القسم فوق شريط التنقل السفلي تلقائياً
+    function placeSectionAboveNav() {
+      const section = document.getElementById('rafiqPrescriptionApprovalSection');
+      const mainEl = document.querySelector('main');
+      const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
+      if (section && mainEl) {
+        if (navEl) {
+          mainEl.insertBefore(section, navEl);
+        } else {
+          mainEl.appendChild(section);
+        }
+      }
+    }
+
+    if (toggleFormBtn && form) {
+      toggleFormBtn.addEventListener('click', function () {
+        const isHidden = form.style.display === 'none' || !form.style.display;
+        form.style.display = isHidden ? 'flex' : 'none';
+      });
+    }
+
+    if (cancelFormBtn && form) {
+      cancelFormBtn.addEventListener('click', function () {
+        form.reset();
+        form.style.display = 'none';
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = medNameInput ? medNameInput.value.trim() : '';
+        if (!title) return;
+
+        const items = getApprovals();
+        items.unshift({
+          id: String(Date.now()),
+          title: title,
+          dose: doseInput ? doseInput.value.trim() || '1 Tablet' : '1 Tablet',
+          schedule: scheduleInput ? scheduleInput.value.trim() || 'Once daily • 09:00 AM' : 'Once daily • 09:00 AM',
+          patientNote: noteInput ? noteInput.value.trim() : '',
+          status: 'Pending',
+          doctorNote: '',
+          addedToMeds: false
+        });
+
+        saveApprovals(items);
+        form.reset();
+        form.style.display = 'none';
+        renderApprovals();
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const approveBtn = e.target.closest('[data-approve-id]');
+      if (approveBtn) {
+        const id = approveBtn.getAttribute('data-approve-id');
+        const note = window.prompt('Add a doctor approval note (optional):', 'Approved. Please follow the dose schedule.');
+        const items = getApprovals().map(function (item) {
+          if (String(item.id) === String(id)) {
+            return Object.assign({}, item, {
+              status: 'Approved',
+              doctorNote: note != null && note.trim() ? note.trim() : 'Approved by doctor.'
+            });
+          }
+          return item;
+        });
+        saveApprovals(items);
+        renderApprovals();
+        return;
+      }
+
+      const rejectBtn = e.target.closest('[data-reject-id]');
+      if (rejectBtn) {
+        const id = rejectBtn.getAttribute('data-reject-id');
+        const note = window.prompt('Add a reason or note for rejection (optional):', 'Not recommended right now. Please consult before taking.');
+        const items = getApprovals().map(function (item) {
+          if (String(item.id) === String(id)) {
+            return Object.assign({}, item, {
+              status: 'Rejected',
+              doctorNote: note != null && note.trim() ? note.trim() : 'Rejected by doctor.'
+            });
+          }
+          return item;
+        });
+        saveApprovals(items);
+        renderApprovals();
+        return;
+      }
+
+      const addMedBtn = e.target.closest('[data-add-med-id]');
+      if (addMedBtn) {
+        const id = addMedBtn.getAttribute('data-add-med-id');
+        const items = getApprovals();
+        const target = items.find(function (item) {
+          return String(item.id) === String(id);
+        });
+        if (target) {
+          addApprovedMedicineToDashboard(target);
+          const updated = items.map(function (item) {
+            if (String(item.id) === String(id)) {
+              return Object.assign({}, item, { addedToMeds: true });
+            }
+            return item;
+          });
+          saveApprovals(updated);
+          renderApprovals();
+        }
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        placeSectionAboveNav();
+        renderApprovals();
+      });
+    } else {
+      placeSectionAboveNav();
+      renderApprovals();
+    }
+  })();
+</script>
 </body>
 </html>
