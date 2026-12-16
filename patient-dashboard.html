@@ -1,756 +1,416 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Home - Rafiq Health</title>
-    <link rel="stylesheet" href="patient-dashboard.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Home - Rafiq Health</title>
+  <link rel="stylesheet" href="patient-dashboard.css">
 </head>
 <body>
+  <main class="app-screen">
+    <!-- الهيدر العلوي -->
+    <header class="top-header">
+      <div class="user-greeting">
+        <p class="welcome-sub">Good Evening,</p>
+        <h1 id="dashboardPatientName">Habiba Khaled</h1>
+      </div>
+      <button type="button" class="notif-btn" aria-label="Notifications">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+    </header>
 
-    <main class="app-screen">
-        <!-- الهيدر العلوي -->
-        <header class="top-header">
-            <div class="user-greeting">
-                <p class="welcome-sub">Good Evening,</p>
-                <h1>Habiba Khaled</h1>
-            </div>
-            <button type="button" class="notif-btn" aria-label="Notifications">
-                🔔
-                <span class="notif-dot"></span>
-            </button>
-        </header>
+    <!-- كارت ملخص الالتزام بالدواء اليوم -->
+    <section class="progress-card">
+      <div class="progress-info">
+        <span class="badge">Today's Progress</span>
+        <h2>2 of 3 Doses Taken</h2>
+        <p>Next dose: <strong>Glucophage</strong> at 8:00 PM</p>
+      </div>
+      <div class="progress-circle">
+        <span>67%</span>
+      </div>
+    </section>
 
-        <!-- كارت ملخص الالتزام بالدواء اليوم -->
-        <section class="progress-card">
-            <div class="progress-info">
-                <span class="badge">Today's Progress</span>
-                <h2>2 of 3 Doses Taken</h2>
-                <p>Next dose: <strong>Glucophage</strong> at 8:00 PM</p>
-            </div>
-            <div class="progress-circle">
-                <span>67%</span>
-            </div>
-        </section>
+    <!-- جدول أدوية اليوم -->
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Today's Medicines</h3>
+        <a href="#">See All</a>
+      </div>
 
-        <!-- جدول أدوية اليوم -->
-        <section class="section-block">
-            <div class="section-head">
-                <h3>Today's Medicines</h3>
-                <a href="#">See All</a>
-            </div>
+      <div class="med-list">
+        <!-- دواء تم أخذه -->
+        <div class="med-card taken">
+          <div class="med-icon">💊</div>
+          <div class="med-details">
+            <h4>Concor 5mg</h4>
+            <p>1 Tablet • After Breakfast (9:00 AM)</p>
+          </div>
+          <span class="status-pill done">Taken ✓</span>
+        </div>
 
-            <div class="med-list">
-                <!-- دواء تم أخذه -->
-                <div class="med-card taken">
-                    <div class="med-icon">💊</div>
-                    <div class="med-details">
-                        <h4>Concor 5mg</h4>
-                        <p>1 Tablet • After Breakfast (9:00 AM)</p>
-                    </div>
-                    <span class="status-pill done">Taken ✓</span>
-                </div>
+        <!-- دواء قادم -->
+        <div class="med-card upcoming" id="nextDoseCard">
+          <div class="med-icon">🕒</div>
+          <div class="med-details">
+            <h4>Glucophage 500mg</h4>
+            <p>1 Tablet • With Dinner (8:00 PM)</p>
+          </div>
+          <button type="button" class="take-btn" id="markTakenBtn">Take</button>
+        </div>
 
-                <!-- دواء قادم -->
-                <div class="med-card upcoming" id="nextDoseCard">
-                    <div class="med-icon">🕒</div>
-                    <div class="med-details">
-                        <h4>Glucophage 500mg</h4>
-                        <p>1 Tablet • With Dinner (8:00 PM)</p>
-                    </div>
-                    <button type="button" class="take-btn" id="markTakenBtn">Take</button>
-                </div>
+        <!-- دواء ليلي -->
+        <div class="med-card">
+          <div class="med-icon">🌙</div>
+          <div class="med-details">
+            <h4>Omega 3 Plus</h4>
+            <p>1 Capsule • Before Sleep (11:00 PM)</p>
+          </div>
+          <span class="status-pill pending">11:00 PM</span>
+        </div>
+      </div>
+    </section>
 
-                <!-- دواء ليلي -->
-                <div class="med-card">
-                    <div class="med-icon">🌙</div>
-                    <div class="med-details">
-                        <h4>Omega 3 Plus</h4>
-                        <p>1 Capsule • Before Sleep (11:00 PM)</p>
-                    </div>
-                    <span class="status-pill pending">11:00 PM</span>
-                </div>
-            </div>
-        </section>
+    <!-- كارت الطبيب المتابع -->
+    <section class="section-block">
+      <div class="section-head">
+        <h3>Your Doctor</h3>
+      </div>
 
-        <!-- كارت الطبيب المتابع -->
-        <section class="section-block">
-            <div class="section-head">
-                <h3>Your Doctor</h3>
-            </div>
+      <div class="doctor-card">
+        <div class="doc-avatar">🩺</div>
+        <div class="doc-info">
+          <h4>Dr. Ahmed Mansour</h4>
+          <p>Internal Medicine &amp; Chronic Care</p>
+        </div>
+        <a href="#" class="chat-btn" aria-label="Message Doctor">💬</a>
+      </div>
+    </section>
 
-            <div class="doctor-card">
-                <div class="doc-avatar">🩺</div>
-                <div class="doc-info">
-                    <h4>Dr. Ahmed Mansour</h4>
-                    <p>Internal Medicine & Chronic Care</p>
-                </div>
-                <a href="#" class="chat-btn" aria-label="Message Doctor">💬</a>
-            </div>
-        </section>
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <a href="patient-dashboard.html" class="nav-item active">
+        <span>🏠</span>
+        <small>Home</small>
+      </a>
+      <a href="add-medicine.html" class="nav-item">
+        <span>💊</span>
+        <small>Meds</small>
+      </a>
+      <a href="#" class="nav-item" id="navReportsBtn">
+        <span>📊</span>
+        <small>Reports</small>
+      </a>
+      <a href="#" class="nav-item" id="navProfileBtn">
+        <span>👤</span>
+        <small>Profile</small>
+      </a>
+    </nav>
+  </main>
 
-        <!-- شريط التنقل السفلي -->
-        <nav class="bottom-nav" aria-label="Main Navigation">
-            <a href="patient-dashboard.html" class="nav-item active">
-                <span>🏠</span>
-                <small>Home</small>
-            </a>
-             <a href="add-medicine.html" class="nav-item">
-                <span>💊</span>
-                <small>Meds</small>
-            </a>
-            <a href="#" class="nav-item">
-                <span>📊</span>
-                <small>Reports</small>
-            </a>
-            <a href="#" class="nav-item">
-                <span>👤</span>
-                <small>Profile</small>
-            </a>
-        </nav>
-    </main>
+  <!-- مودال البروفايل -->
+  <div id="rafiqProfileModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:9999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+    <div style="width:100%; max-width:360px; background:#ffffff; border-radius:20px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:18px; color:#0f172a;">Patient Profile</h3>
+        <button type="button" id="closeRafiqProfile" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; color:#334155;">✕</button>
+      </div>
 
-    <script>
-        const takeBtn = document.getElementById('markTakenBtn');
-        const nextCard = document.getElementById('nextDoseCard');
+      <div id="rafiqProfileSummary" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:#1e293b; line-height:1.75;"></div>
 
-        if(takeBtn).addEventListener('click', function () {
-            nextCard.classList.remove('upcoming');
-            nextCard.classList.add('taken');
-            takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
+      <form id="rafiqProfileForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label for="rafiqNameInput" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Name</label>
+          <input type="text" id="rafiqNameInput" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; box-sizing:border-box;">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label for="rafiqAgeInput" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Age</label>
+            <input type="number" id="rafiqAgeInput" min="1" max="120" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; box-sizing:border-box;">
+          </div>
+
+          <div>
+            <label for="rafiqGenderInput" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Gender</label>
+            <select id="rafiqGenderInput" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; background:#ffffff; box-sizing:border-box;">
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="rafiqDiagnosisInput" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Diagnosis</label>
+          <input type="text" id="rafiqDiagnosisInput" placeholder="e.g. Diabetes" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; box-sizing:border-box;">
+        </div>
+
+        <button type="submit" style="margin-top:6px; width:100%; padding:11px; border:none; border-radius:12px; background:#22c55e; color:#ffffff; font-weight:700; font-size:14px; cursor:pointer;">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال التقارير -->
+  <div id="rafiqReportsModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:10000; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+    <div style="width:100%; max-width:360px; background:#ffffff; border-radius:20px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:18px; color:#0f172a;">Patient Reports</h3>
+        <button type="button" id="closeRafiqReports" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; color:#334155;">✕</button>
+      </div>
+
+      <div id="rafiqReportsBody" style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#1e293b;"></div>
+
+      <button type="button" id="doneRafiqReports" style="margin-top:14px; width:100%; padding:11px; border:none; border-radius:12px; background:#22c55e; color:#ffffff; font-weight:700; font-size:14px; cursor:pointer;">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROFILE_KEY = 'rafiq_patient_profile_data';
+      const MEDS_KEY = 'rafiq_medicines';
+
+      const defaultProfile = {
+        name: 'Habiba Khaled',
+        age: '20',
+        gender: 'Female',
+        diagnosis: 'Diabetes'
+      };
+
+      function escapeHtml(value) {
+        const div = document.createElement('div');
+        div.textContent = value == null ? '' : String(value);
+        return div.innerHTML;
+      }
+
+      function getProfileData() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
+          return Object.assign({}, defaultProfile, saved || {});
+        } catch (e) {
+          return Object.assign({}, defaultProfile);
+        }
+      }
+
+      function syncGreetingName() {
+        const heading = document.getElementById('dashboardPatientName');
+        if (heading) {
+          heading.textContent = getProfileData().name;
+        }
+      }
+
+      // زر Take للجرعة القادمة
+      const takeBtn = document.getElementById('markTakenBtn');
+      const nextCard = document.getElementById('nextDoseCard');
+      if (takeBtn && nextCard) {
+        takeBtn.addEventListener('click', function () {
+          nextCard.classList.remove('upcoming');
+          nextCard.classList.add('taken');
+          takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
         });
-    </script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const mainEl = document.querySelector('main');
-    const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
-    if (!mainEl) return;
-
-    const box = document.createElement('div');
-    box.id = 'customMedicinesContainer';
-    box.style.marginTop = '12px';
-
-    if (navEl) {
-      mainEl.insertBefore(box, navEl);
-    } else {
-      mainEl.appendChild(box);
-    }
-
-    renderSavedMedicines();
-  });
-
-  function renderSavedMedicines() {
-    const container = document.getElementById('customMedicinesContainer');
-    if (!container) return;
-
-    const medicines = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
-    if (!medicines.length) {
-      container.innerHTML = '';
-      return;
-    }
-
-    container.innerHTML = medicines.map(med => `
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-        <div>
-          <div style="font-weight: 700; font-size: 14px; color: #0f172a;">
-            ${escapeHtml(med.name)} <span style="font-weight: 600; color: #198754;">(${escapeHtml(med.dose)})</span>
-          </div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 3px;">
-            ${escapeHtml(med.frequency)} &bull; ${escapeHtml(med.time)}
-            ${med.hasPhoto ? ' &bull; Photo' : ''}
-          </div>
-          ${med.notes ? `<div style="font-size: 11px; color: #64748b; margin-top: 2px;">${escapeHtml(med.notes)}</div>` : ''}
-        </div>
-        <button type="button" onclick="deleteMedicine(${med.id})" style="background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0;">Delete</button>
-      </div>
-    `).join('');
-  }
-
-  function deleteMedicine(id) {
-    const medicines = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
-    const updated = medicines.filter(item => item.id !== id);
-    localStorage.setItem('rafiq_medicines', JSON.stringify(updated));
-    renderSavedMedicines();
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text || '';
-    return div.innerHTML;
-  }
-</script>
-    <div id="patientProfileModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 999; align-items: center; justify-content: center; padding: 16px;">
-  <div style="width: 100%; max-width: 360px; background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Patient Profile</h3>
-      <button type="button" id="closeProfileModal" style="background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #334155;">✕</button>
-    </div>
-
-    <div id="profileSummaryBox" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #1e293b; line-height: 1.7;"></div>
-
-    <form id="patientProfileForm" style="display: flex; flex-direction: column; gap: 10px;">
-      <div>
-        <label for="profName" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Name</label>
-        <input type="text" id="profName" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div>
-          <label for="profAge" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Age</label>
-          <input type="number" id="profAge" min="1" max="120" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-        </div>
-
-        <div>
-          <label for="profGender" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Gender</label>
-          <select id="profGender" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; box-sizing: border-box;">
-            <option value="Female">Female</option>
-            <option value="Male">Male</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label for="profDiagnosis" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Diagnosis</label>
-        <input type="text" id="profDiagnosis" placeholder="e.g. Diabetes" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <button type="submit" style="margin-top: 6px; width: 100%; padding: 11px; border: none; border-radius: 12px; background: #22c55e; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer;">Save Profile</button>
-    </form>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const STORAGE_KEY = 'rafiq_patient_profile';
-    const modal = document.getElementById('patientProfileModal');
-    const closeBtn = document.getElementById('closeProfileModal');
-    const summaryBox = document.getElementById('profileSummaryBox');
-    const form = document.getElementById('patientProfileForm');
-    const nameInput = document.getElementById('profName');
-    const ageInput = document.getElementById('profAge');
-    const genderInput = document.getElementById('profGender');
-    const diagnosisInput = document.getElementById('profDiagnosis');
-
-    const profileNavLink = Array.from(document.querySelectorAll('nav.bottom-nav .nav-item')).find(
-      (el) => el.textContent.toLowerCase().includes('profile')
-    );
-
-    const defaultProfile = {
-      name: 'Habiba Khaled',
-      age: '20',
-      gender: 'Female',
-      diagnosis: 'Diabetes'
-    };
-
-    function getProfile() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return { ...defaultProfile, ...(saved || {}) };
-      } catch (e) {
-        return { ...defaultProfile };
       }
-    }
 
-    function renderProfileView() {
-      const p = getProfile();
-      nameInput.value = p.name;
-      ageInput.value = p.age;
-      genderInput.value = p.gender;
-      diagnosisInput.value = p.diagnosis;
+      // عرض الأدوية المضافة من localStorage وحذفها
+      function renderSavedMedicines() {
+        const container = document.getElementById('customMedicinesContainer');
+        if (!container) return;
 
-      summaryBox.innerHTML =
-        '<div><strong>Name:</strong> ' + escapeProfileText(p.name) + '</div>' +
-        '<div><strong>Age:</strong> ' + escapeProfileText(p.age) + ' years</div>' +
-        '<div><strong>Gender:</strong> ' + escapeProfileText(p.gender) + '</div>' +
-        '<div><strong>Diagnosis:</strong> ' + escapeProfileText(p.diagnosis) + '</div>';
-    }
-
-    function escapeProfileText(val) {
-      const div = document.createElement('div');
-      div.textContent = val || '';
-      return div.innerHTML;
-    }
-
-    if (profileNavLink) {
-      profileNavLink.addEventListener('click', function (e) {
-        e.preventDefault();
-        renderProfileView();
-        modal.style.display = 'flex';
-      });
-    }
-
-    closeBtn.addEventListener('click', function () {
-      modal.style.display = 'none';
-    });
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        modal.style.display = 'none';
-      }
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const updated = {
-        name: nameInput.value.trim() || defaultProfile.name,
-        age: ageInput.value.trim() || defaultProfile.age,
-        gender: genderInput.value,
-        diagnosis: diagnosisInput.value.trim() || defaultProfile.diagnosis
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      renderProfileView();
-      modal.style.display = 'none';
-    });
-  })();
-</script>
-    <div id="rafiqProfileModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 9999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-  <div style="width: 100%; max-width: 360px; background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Patient Profile</h3>
-      <button type="button" id="closeRafiqProfile" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #334155;">✕</button>
-    </div>
-
-    <div id="rafiqProfileSummary" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #1e293b; line-height: 1.75;"></div>
-
-    <form id="rafiqProfileForm" style="display: flex; flex-direction: column; gap: 10px;">
-      <div>
-        <label for="rafiqNameInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Name</label>
-        <input type="text" id="rafiqNameInput" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div>
-          <label for="rafiqAgeInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Age</label>
-          <input type="number" id="rafiqAgeInput" min="1" max="120" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-        </div>
-
-        <div>
-          <label for="rafiqGenderInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Gender</label>
-          <select id="rafiqGenderInput" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #ffffff; box-sizing: border-box;">
-            <option value="Female">Female</option>
-            <option value="Male">Male</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label for="rafiqDiagnosisInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Diagnosis</label>
-        <input type="text" id="rafiqDiagnosisInput" placeholder="e.g. Diabetes" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <button type="submit" style="margin-top: 6px; width: 100%; padding: 11px; border: none; border-radius: 12px; background: #22c55e; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer;">Save Profile</button>
-    </form>
-  </div>
-</div>
-
-<script>
-  window.addEventListener('load', function () {
-    const STORAGE_KEY = 'rafiq_patient_profile_data';
-    const modal = document.getElementById('rafiqProfileModal');
-    const closeBtn = document.getElementById('closeRafiqProfile');
-    const summaryBox = document.getElementById('rafiqProfileSummary');
-    const form = document.getElementById('rafiqProfileForm');
-    const nameInput = document.getElementById('rafiqNameInput');
-    const ageInput = document.getElementById('rafiqAgeInput');
-    const genderInput = document.getElementById('rafiqGenderInput');
-    const diagnosisInput = document.getElementById('rafiqDiagnosisInput');
-
-    const defaultProfile = {
-      name: 'Habiba Khaled',
-      age: '20',
-      gender: 'Female',
-      diagnosis: 'Diabetes'
-    };
-
-    function getProfileData() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Object.assign({}, defaultProfile, saved || {});
-      } catch (e) {
-        return Object.assign({}, defaultProfile);
-      }
-    }
-
-    function escapeText(value) {
-      const temp = document.createElement('div');
-      temp.textContent = value || '';
-      return temp.innerHTML;
-    }
-
-    function renderProfile() {
-      const p = getProfileData();
-      nameInput.value = p.name;
-      ageInput.value = p.age;
-      genderInput.value = p.gender;
-      diagnosisInput.value = p.diagnosis;
-
-      summaryBox.innerHTML =
-        '<div><strong>Name:</strong> ' + escapeText(p.name) + '</div>' +
-        '<div><strong>Age:</strong> ' + escapeText(p.age) + ' years</div>' +
-        '<div><strong>Gender:</strong> ' + escapeText(p.gender) + '</div>' +
-        '<div><strong>Diagnosis:</strong> ' + escapeText(p.diagnosis) + '</div>';
-    }
-
-    function openModal() {
-      renderProfile();
-      modal.style.display = 'flex';
-    }
-
-    function closeModal() {
-      modal.style.display = 'none';
-    }
-
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('a, button, .nav-item');
-      if (!btn) return;
-      if (btn.textContent && btn.textContent.trim().toLowerCase().includes('profile')) {
-        e.preventDefault();
-        e.stopPropagation();
-        openModal();
-      }
-    }, true);
-
-    closeBtn.addEventListener('click', closeModal);
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const updated = {
-        name: nameInput.value.trim() || defaultProfile.name,
-        age: ageInput.value.trim() || defaultProfile.age,
-        gender: genderInput.value,
-        diagnosis: diagnosisInput.value.trim() || defaultProfile.diagnosis
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      renderProfile();
-      closeModal();
-    });
-  });
-</script>
-    <div id="rafiqProfileModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 9999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-  <div style="width: 100%; max-width: 360px; background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Patient Profile</h3>
-      <button type="button" id="closeRafiqProfile" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #334155;">✕</button>
-    </div>
-
-    <div id="rafiqProfileSummary" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #1e293b; line-height: 1.75;"></div>
-
-    <form id="rafiqProfileForm" style="display: flex; flex-direction: column; gap: 10px;">
-      <div>
-        <label for="rafiqNameInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Name</label>
-        <input type="text" id="rafiqNameInput" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div>
-          <label for="rafiqAgeInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Age</label>
-          <input type="number" id="rafiqAgeInput" min="1" max="120" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-        </div>
-
-        <div>
-          <label for="rafiqGenderInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Gender</label>
-          <select id="rafiqGenderInput" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #ffffff; box-sizing: border-box;">
-            <option value="Female">Female</option>
-            <option value="Male">Male</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label for="rafiqDiagnosisInput" style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Diagnosis</label>
-        <input type="text" id="rafiqDiagnosisInput" placeholder="e.g. Diabetes" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; box-sizing: border-box;">
-      </div>
-
-      <button type="submit" style="margin-top: 6px; width: 100%; padding: 11px; border: none; border-radius: 12px; background: #22c55e; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer;">Save Profile</button>
-    </form>
-  </div>
-</div>
-
-<script>
-  window.addEventListener('load', function () {
-    const STORAGE_KEY = 'rafiq_patient_profile_data';
-    const modal = document.getElementById('rafiqProfileModal');
-    const closeBtn = document.getElementById('closeRafiqProfile');
-    const summaryBox = document.getElementById('rafiqProfileSummary');
-    const form = document.getElementById('rafiqProfileForm');
-    const nameInput = document.getElementById('rafiqNameInput');
-    const ageInput = document.getElementById('rafiqAgeInput');
-    const genderInput = document.getElementById('rafiqGenderInput');
-    const diagnosisInput = document.getElementById('rafiqDiagnosisInput');
-
-    const defaultProfile = {
-      name: 'Habiba Khaled',
-      age: '20',
-      gender: 'Female',
-      diagnosis: 'Diabetes'
-    };
-
-    function getProfileData() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Object.assign({}, defaultProfile, saved || {});
-      } catch (e) {
-        return Object.assign({}, defaultProfile);
-      }
-    }
-
-    function escapeText(value) {
-      const temp = document.createElement('div');
-      temp.textContent = value || '';
-      return temp.innerHTML;
-    }
-
-    function renderProfile() {
-      const p = getProfileData();
-      nameInput.value = p.name;
-      ageInput.value = p.age;
-      genderInput.value = p.gender;
-      diagnosisInput.value = p.diagnosis;
-
-      summaryBox.innerHTML =
-        '<div><strong>Name:</strong> ' + escapeText(p.name) + '</div>' +
-        '<div><strong>Age:</strong> ' + escapeText(p.age) + ' years</div>' +
-        '<div><strong>Gender:</strong> ' + escapeText(p.gender) + '</div>' +
-        '<div><strong>Diagnosis:</strong> ' + escapeText(p.diagnosis) + '</div>';
-    }
-
-    function openModal() {
-      renderProfile();
-      modal.style.display = 'flex';
-    }
-
-    function closeModal() {
-      modal.style.display = 'none';
-    }
-
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('a, button, .nav-item');
-      if (!btn) return;
-      if (btn.textContent && btn.textContent.trim().toLowerCase().includes('profile')) {
-        e.preventDefault();
-        e.stopPropagation();
-        openModal();
-      }
-    }, true);
-
-    closeBtn.addEventListener('click', closeModal);
-
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const updated = {
-        name: nameInput.value.trim() || defaultProfile.name,
-        age: ageInput.value.trim() || defaultProfile.age,
-        gender: genderInput.value,
-        diagnosis: diagnosisInput.value.trim() || defaultProfile.diagnosis
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      renderProfile();
-      closeModal();
-    });
-  });
-</script>
-    <div id="rafiqReportsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 9998; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-  <div style="width: 100%; max-width: 360px; background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Adherence &amp; Health Reports</h3>
-      <button type="button" id="closeRafiqReports" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #334155;">✕</button>
-    </div>
-
-    <div id="rafiqReportsBody" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #1e293b;"></div>
-
-    <button type="button" id="doneRafiqReports" style="margin-top: 14px; width: 100%; padding: 11px; border: none; border-radius: 12px; background: #22c55e; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer;">Close Report</button>
-  </div>
-</div>
-
-<script>
-  window.addEventListener('load', function () {
-    const reportsModal = document.getElementById('rafiqReportsModal');
-    const closeReportsBtn = document.getElementById('closeRafiqReports');
-    const doneReportsBtn = document.getElementById('doneRafiqReports');
-    const reportsBody = document.getElementById('rafiqReportsBody');
-
-    function escapeReportText(val) {
-      const div = document.createElement('div');
-      div.textContent = val || '';
-      return div.innerHTML;
-    }
-
-    function getSavedMedsCountAndNames() {
-      try {
-        const meds = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
-        if (!Array.isArray(meds)) return { count: 0, names: [] };
-        const names = meds.map((m) => m.name).filter(Boolean);
-        return { count: meds.length, names: names };
-      } catch (e) {
-        return { count: 0, names: [] };
-      }
-    }
-
-    function getPatientSummary() {
-      try {
-        const prof = JSON.parse(localStorage.getItem('rafiq_patient_profile_data') || '{}');
-        return {
-          name: prof.name || 'Habiba Khaled',
-          diagnosis: prof.diagnosis || 'Diabetes'
-        };
-      } catch (e) {
-        return { name: 'Habiba Khaled', diagnosis: 'Diabetes' };
-      }
-    }
-
-    function renderReportsModal() {
-      const medInfo = getSavedMedsCountAndNames();
-      const patient = getPatientSummary();
-      const medsListHtml = medInfo.names.length
-        ? escapeReportText(medInfo.names.join(', '))
-        : 'No custom medicines added yet';
-
-      reportsBody.innerHTML =
-        '<div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 12px 14px;">' +
-          '<div style="font-weight: 700; color: #166534; margin-bottom: 4px;">Today\'s Adherence: 67%</div>' +
-          '<div style="color: #15803d;">2 of 3 scheduled doses taken today</div>' +
-        '</div>' +
-        '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; line-height: 1.7;">' +
-          '<div><strong>Patient:</strong> ' + escapeReportText(patient.name) + '</div>' +
-          '<div><strong>Diagnosis:</strong> ' + escapeReportText(patient.diagnosis) + '</div>' +
-          '<div><strong>Saved Medicines:</strong> ' + medInfo.count + '</div>' +
-          '<div style="font-size: 12px; color: #475569; margin-top: 4px;">' + medsListHtml + '</div>' +
-        '</div>';
-    }
-
-    function openReportsModal() {
-      renderReportsModal();
-      reportsModal.style.display = 'flex';
-    }
-
-    function closeReportsModal() {
-      reportsModal.style.display = 'none';
-    }
-
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('a, button, .nav-item');
-      if (!btn) return;
-      if (btn.textContent && btn.textContent.trim().toLowerCase().includes('reports')) {
-        e.preventDefault();
-        e.stopPropagation();
-        openReportsModal();
-      }
-    }, true);
-
-    closeReportsBtn.addEventListener('click', closeReportsModal);
-    doneReportsBtn.addEventListener('click', closeReportsModal);
-
-    reportsModal.addEventListener('click', function (e) {
-      if (e.target === reportsModal) {
-        closeReportsModal();
-      }
-    });
-  });
-</script>
-    <div id="reportsPopupModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 9999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-  <div style="width: 100%; max-width: 360px; background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Health &amp; Dose Reports</h3>
-      <button type="button" id="closeReportsPopup" style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; color: #334155;">✕</button>
-    </div>
-
-    <div id="reportsPopupBody" style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #1e293b;"></div>
-
-    <button type="button" id="doneReportsPopup" style="margin-top: 14px; width: 100%; padding: 11px; border: none; border-radius: 12px; background: #22c55e; color: #ffffff; font-weight: 700; font-size: 14px; cursor: pointer;">Close</button>
-  </div>
-</div>
-
-<script>
-  window.addEventListener('load', function () {
-    const repModal = document.getElementById('reportsPopupModal');
-    const repClose = document.getElementById('closeReportsPopup');
-    const repDone = document.getElementById('doneReportsPopup');
-    const repBody = document.getElementById('reportsPopupBody');
-
-    function safeStr(val) {
-      const d = document.createElement('div');
-      d.textContent = val == null ? '' : String(val);
-      return d.innerHTML;
-    }
-
-    function buildReportsView() {
-      let medsCount = 0;
-      let medsNames = 'No custom medicines added yet';
-
-      try {
-        const list = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
-        if (Array.isArray(list) && list.length > 0) {
-          medsCount = list.length;
-          medsNames = list.map((x) => (x && x.name ? x.name : '')).filter(Boolean).join(', ') || medsNames;
+        let medicines = [];
+        try {
+          medicines = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+        } catch (e) {
+          medicines = [];
         }
-      } catch (e) {}
 
-      let pName = 'Habiba Khaled';
-      let pDiag = 'Diabetes';
+        if (!Array.isArray(medicines) || medicines.length === 0) {
+          container.innerHTML = '';
+          return;
+        }
 
-      try {
-        const prof = JSON.parse(localStorage.getItem('rafiq_patient_profile_data') || '{}');
-        if (prof && prof.name) pName = prof.name;
-        if (prof && prof.diagnosis) pDiag = prof.diagnosis;
-      } catch (e) {}
-
-      repBody.innerHTML =
-        '<div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 12px 14px;">' +
-          '<div style="font-weight: 700; color: #166534; margin-bottom: 4px;">Today\'s Adherence: 67%</div>' +
-          '<div style="color: #15803d;">2 of 3 doses taken today</div>' +
-        '</div>' +
-        '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; line-height: 1.75;">' +
-          '<div><strong>Patient:</strong> ' + safeStr(pName) + '</div>' +
-          '<div><strong>Diagnosis:</strong> ' + safeStr(pDiag) + '</div>' +
-          '<div><strong>Saved Medicines:</strong> ' + medsCount + '</div>' +
-          '<div style="font-size: 12px; color: #475569; margin-top: 4px;">' + safeStr(medsNames) + '</div>' +
-        '</div>';
-    }
-
-    document.addEventListener('click', function (e) {
-      const item = e.target.closest('a, button, .nav-item');
-      if (!item) return;
-      const label = (item.textContent || '').trim().toLowerCase();
-      if (label.includes('reports')) {
-        e.preventDefault();
-        e.stopPropagation();
-        buildReportsView();
-        repModal.style.display = 'flex';
+        container.innerHTML = medicines
+          .map(function (med) {
+            return (
+              '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+                '<div>' +
+                  '<div style="font-weight:700; font-size:14px; color:#0f172a;">' +
+                    escapeHtml(med.name) +
+                    ' <span style="font-weight:600; color:#198754;">(' + escapeHtml(med.dose) + ')</span>' +
+                  '</div>' +
+                  '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
+                    escapeHtml(med.frequency) +
+                    ' &bull; ' +
+                    escapeHtml(med.time) +
+                    (med.hasPhoto ? ' &bull; Photo' : '') +
+                  '</div>' +
+                  (med.notes
+                    ? '<div style="font-size:11px; color:#64748b; margin-top:2px;">' + escapeHtml(med.notes) + '</div>'
+                    : '') +
+                '</div>' +
+                '<button type="button" data-delete-id="' + escapeHtml(med.id) + '" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer;">Delete</button>' +
+              '</div>'
+            );
+          })
+          .join('');
       }
-    }, true);
 
-    if (repClose) {
-      repClose.addEventListener('click', function () {
-        repModal.style.display = 'none';
+      document.addEventListener('DOMContentLoaded', function () {
+        const mainEl = document.querySelector('main');
+        const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
+        if (mainEl && !document.getElementById('customMedicinesContainer')) {
+          const box = document.createElement('div');
+          box.id = 'customMedicinesContainer';
+          box.style.marginTop = '12px';
+          if (navEl) {
+            mainEl.insertBefore(box, navEl);
+          } else {
+            mainEl.appendChild(box);
+          }
+        }
+        renderSavedMedicines();
+        syncGreetingName();
       });
-    }
 
-    if (repDone) {
-      repDone.addEventListener('click', function () {
-        repModal.style.display = 'none';
-      });
-    }
+      document.addEventListener('click', function (e) {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-delete-id');
+          let medicines = [];
+          try {
+            medicines = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+          } catch (err) {
+            medicines = [];
+          }
+          const updated = medicines.filter(function (item) {
+            return String(item.id) !== String(id);
+          });
+          localStorage.setItem(MEDS_KEY, JSON.stringify(updated));
+          renderSavedMedicines();
+          return;
+        }
 
-    if (repModal) {
-      repModal.addEventListener('click', function (e) {
-        if (e.target === repModal) {
-          repModal.style.display = 'none';
+        // فتح مودال Profile
+        const profileTrigger = e.target.closest('#navProfileBtn, a, button, .nav-item');
+        if (profileTrigger) {
+          const txt = (profileTrigger.textContent || '').trim().toLowerCase();
+          if (profileTrigger.id === 'navProfileBtn' || txt.includes('profile')) {
+            e.preventDefault();
+            openProfileModal();
+            return;
+          }
+          if (profileTrigger.id === 'navReportsBtn' || txt.includes('reports')) {
+            e.preventDefault();
+            openReportsModal();
+          }
         }
       });
-    }
-  });
-</script>
+
+      // منطق مودال Profile
+      const profileModal = document.getElementById('rafiqProfileModal');
+      const closeProfileBtn = document.getElementById('closeRafiqProfile');
+      const profileSummary = document.getElementById('rafiqProfileSummary');
+      const profileForm = document.getElementById('rafiqProfileForm');
+      const nameInput = document.getElementById('rafiqNameInput');
+      const ageInput = document.getElementById('rafiqAgeInput');
+      const genderInput = document.getElementById('rafiqGenderInput');
+      const diagnosisInput = document.getElementById('rafiqDiagnosisInput');
+
+      function renderProfileModal() {
+        const p = getProfileData();
+        nameInput.value = p.name;
+        ageInput.value = p.age;
+        genderInput.value = p.gender;
+        diagnosisInput.value = p.diagnosis;
+
+        profileSummary.innerHTML =
+          '<div><strong>Name:</strong> ' + escapeHtml(p.name) + '</div>' +
+          '<div><strong>Age:</strong> ' + escapeHtml(p.age) + ' years</div>' +
+          '<div><strong>Gender:</strong> ' + escapeHtml(p.gender) + '</div>' +
+          '<div><strong>Diagnosis:</strong> ' + escapeHtml(p.diagnosis) + '</div>';
+      }
+
+      function openProfileModal() {
+        renderProfileModal();
+        if (profileModal) profileModal.style.display = 'flex';
+      }
+
+      function closeProfileModal() {
+        if (profileModal) profileModal.style.display = 'none';
+      }
+
+      if (closeProfileBtn) closeProfileBtn.addEventListener('click', closeProfileModal);
+      if (profileModal) {
+        profileModal.addEventListener('click', function (e) {
+          if (e.target === profileModal) closeProfileModal();
+        });
+      }
+
+      if (profileForm) {
+        profileForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const updated = {
+            name: nameInput.value.trim() || defaultProfile.name,
+            age: ageInput.value.trim() || defaultProfile.age,
+            gender: genderInput.value,
+            diagnosis: diagnosisInput.value.trim() || defaultProfile.diagnosis
+          };
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
+          syncGreetingName();
+          renderProfileModal();
+          closeProfileModal();
+        });
+      }
+
+      // منطق مودال Reports
+      const reportsModal = document.getElementById('rafiqReportsModal');
+      const closeReportsBtn = document.getElementById('closeRafiqReports');
+      const doneReportsBtn = document.getElementById('doneRafiqReports');
+      const reportsBody = document.getElementById('rafiqReportsBody');
+
+      function renderReportsModal() {
+        const p = getProfileData();
+        let meds = [];
+        try {
+          meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+        } catch (e) {
+          meds = [];
+        }
+
+        const count = Array.isArray(meds) ? meds.length : 0;
+        const names = Array.isArray(meds)
+          ? meds.map(function (m) { return m && m.name ? m.name.trim() : ''; }).filter(Boolean)
+          : [];
+
+        reportsBody.innerHTML =
+          '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:12px 14px;">' +
+            '<div style="font-weight:700; color:#166534; margin-bottom:4px;">Today\'s Adherence: 67%</div>' +
+            '<div style="color:#15803d;">2 of 3 doses taken today</div>' +
+          '</div>' +
+          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; line-height:1.75;">' +
+            '<div><strong>Patient:</strong> ' + escapeHtml(p.name) + '</div>' +
+            '<div><strong>Diagnosis:</strong> ' + escapeHtml(p.diagnosis) + '</div>' +
+            '<div><strong>Saved Medicines:</strong> ' + count + '</div>' +
+            '<div style="font-size:12px; color:#475569; margin-top:4px;">' +
+              escapeHtml(names.length ? names.join(', ') : 'No custom medicines added yet') +
+            '</div>' +
+          '</div>';
+      }
+
+      function openReportsModal() {
+        renderReportsModal();
+        if (reportsModal) reportsModal.style.display = 'flex';
+      }
+
+      function closeReportsModal() {
+        if (reportsModal) reportsModal.style.display = 'none';
+      }
+
+      if (closeReportsBtn) closeReportsBtn.addEventListener('click', closeReportsModal);
+      if (doneReportsBtn) doneReportsBtn.addEventListener('click', closeReportsModal);
+      if (reportsModal) {
+        reportsModal.addEventListener('click', function (e) {
+          if (e.target === reportsModal) closeReportsModal();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
