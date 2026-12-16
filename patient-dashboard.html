@@ -8,7 +8,6 @@
 </head>
 <body>
   <main class="app-screen">
-    <!-- الهيدر العلوي -->
     <header class="top-header">
       <div class="user-greeting">
         <p class="welcome-sub">Good Evening,</p>
@@ -20,7 +19,6 @@
       </button>
     </header>
 
-    <!-- كارت ملخص الالتزام بالدواء اليوم -->
     <section class="progress-card">
       <div class="progress-info">
         <span class="badge">Today's Progress</span>
@@ -32,7 +30,6 @@
       </div>
     </section>
 
-    <!-- جدول أدوية اليوم -->
     <section class="section-block">
       <div class="section-head">
         <h3>Today's Medicines</h3>
@@ -40,7 +37,6 @@
       </div>
 
       <div class="med-list">
-        <!-- دواء تم أخذه -->
         <div class="med-card taken">
           <div class="med-icon">💊</div>
           <div class="med-details">
@@ -50,7 +46,6 @@
           <span class="status-pill done">Taken ✓</span>
         </div>
 
-        <!-- دواء قادم -->
         <div class="med-card upcoming" id="nextDoseCard">
           <div class="med-icon">🕒</div>
           <div class="med-details">
@@ -60,7 +55,6 @@
           <button type="button" class="take-btn" id="markTakenBtn">Take</button>
         </div>
 
-        <!-- دواء ليلي -->
         <div class="med-card">
           <div class="med-icon">🌙</div>
           <div class="med-details">
@@ -72,7 +66,6 @@
       </div>
     </section>
 
-    <!-- كارت الطبيب المتابع -->
     <section class="section-block">
       <div class="section-head">
         <h3>Your Doctor</h3>
@@ -84,11 +77,10 @@
           <h4>Dr. Ahmed Mansour</h4>
           <p>Internal Medicine &amp; Chronic Care</p>
         </div>
-        <a href="#" class="chat-btn" aria-label="Message Doctor">💬</a>
+        <a href="#" class="chat-btn" id="openDoctorChatTrigger" aria-label="Message Doctor">💬</a>
       </div>
     </section>
 
-    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav" aria-label="Main Navigation">
       <a href="patient-dashboard.html" class="nav-item active">
         <span>🏠</span>
@@ -164,12 +156,12 @@
     </div>
   </div>
 
-  <!-- صفحة الشات وتصوير الروشتة أو إرسال دواء للدكتور -->
-  <div id="rafiqDoctorChatPage" style="display:none; position:fixed; inset:0; background:#f8fafc; z-index:100000; overflow-y:auto; padding:16px; box-sizing:border-box;">
-    <div style="max-width:420px; margin:0 auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; padding:16px; box-shadow:0 12px 32px rgba(15,23,42,0.1);">
+  <!-- نافذة الشات وتصوير الروشتة أو إرسال دواء للدكتور -->
+  <div id="rafiqDoctorChatModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:100000; overflow-y:auto; padding:16px; box-sizing:border-box;">
+    <div style="max-width:420px; margin:12px auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; padding:16px; box-shadow:0 16px 40px rgba(15,23,42,0.2);">
       <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #e2e8f0; margin-bottom:14px;">
         <div style="display:flex; align-items:center; gap:10px;">
-          <button type="button" id="closeDoctorChatBtn" style="background:#f1f5f9; border:none; border-radius:10px; padding:7px 11px; font-size:13px; font-weight:700; color:#0f172a; cursor:pointer;">← Back</button>
+          <button type="button" id="closeDoctorChatModalBtn" style="background:#f1f5f9; border:none; border-radius:10px; padding:7px 11px; font-size:13px; font-weight:700; color:#0f172a; cursor:pointer;">← Back</button>
           <div>
             <h3 style="margin:0; font-size:16px; color:#0f172a;">Dr. Ahmed Mansour</h3>
             <p style="margin:2px 0 0; font-size:11px; color:#16a34a; font-weight:600;">Prescription &amp; Medicine Chat</p>
@@ -193,7 +185,7 @@
           <label for="rxPhotoInput" style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Capture or Upload Prescription Photo</label>
           <input type="file" id="rxPhotoInput" accept="image/*" capture="environment" style="width:100%; font-size:12px; color:#475569; background:#ffffff; padding:8px; border:1px dashed #94a3b8; border-radius:10px; box-sizing:border-box;">
           <div id="rxPreviewWrap" style="display:none; margin-top:8px;">
-            <img id="rxPreviewImg" alt="Prescription preview" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; border:1px solid #cbd5e1;">
+            <img id="rxPreviewImg" alt="Prescription preview" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; border:1px solid #cbd5e1;">
           </div>
         </div>
 
@@ -205,224 +197,230 @@
     </div>
   </div>
 
+  <!-- 1) سكريبت الأدوية المضافة وزر Take -->
   <script>
     (function () {
-      const PROFILE_KEY = 'rafiq_patient_profile_data';
       const MEDS_KEY = 'rafiq_medicines';
-      const CHAT_KEY = 'rafiq_doctor_chat_items_v1';
 
-      const defaultProfile = {
-        name: 'Habiba Khaled',
-        age: '20',
-        gender: 'Female',
-        diagnosis: 'Diabetes'
-      };
-
-      let currentPhotoDataUrl = '';
-
-      function escapeHtml(value) {
-        const div = document.createElement('div');
-        div.textContent = value == null ? '' : String(value);
-        return div.innerHTML;
+      function escMed(v) {
+        const d = document.createElement('div');
+        d.textContent = v == null ? '' : String(v);
+        return d.innerHTML;
       }
 
-      function getProfileData() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
-          return Object.assign({}, defaultProfile, saved || {});
-        } catch (e) {
-          return Object.assign({}, defaultProfile);
-        }
-      }
-
-      function syncGreetingName() {
-        const heading = document.getElementById('dashboardPatientName');
-        if (heading) {
-          heading.textContent = getProfileData().name;
-        }
-      }
-
-      // زر Take للجرعة القادمة
-      const takeBtn = document.getElementById('markTakenBtn');
-      const nextCard = document.getElementById('nextDoseCard');
-      if (takeBtn && nextCard) {
-        takeBtn.addEventListener('click', function () {
-          nextCard.classList.remove('upcoming');
-          nextCard.classList.add('taken');
-          takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
-        });
-      }
-
-      // عرض الأدوية المضافة من localStorage وحذفها
-      function renderSavedMedicines() {
+      function renderSavedMeds() {
         const container = document.getElementById('customMedicinesContainer');
         if (!container) return;
-
-        let medicines = [];
-        try {
-          medicines = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
-        } catch (e) {
-          medicines = [];
-        }
-
-        if (!Array.isArray(medicines) || medicines.length === 0) {
-          container.innerHTML = '';
-          return;
-        }
-
-        container.innerHTML = medicines
-          .map(function (med) {
-            return (
-              '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
-                '<div>' +
-                  '<div style="font-weight:700; font-size:14px; color:#0f172a;">' +
-                    escapeHtml(med.name) +
-                    ' <span style="font-weight:600; color:#198754;">(' + escapeHtml(med.dose) + ')</span>' +
-                  '</div>' +
-                  '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
-                    escapeHtml(med.frequency) +
-                    (med.time ? ' &bull; ' + escapeHtml(med.time) : '') +
-                    (med.hasPhoto ? ' &bull; Photo' : '') +
-                  '</div>' +
-                  (med.notes
-                    ? '<div style="font-size:11px; color:#64748b; margin-top:2px;">' + escapeHtml(med.notes) + '</div>'
-                    : '') +
-                '</div>' +
-                '<button type="button" data-delete-id="' + escapeHtml(med.id) + '" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer;">Delete</button>' +
-              '</div>'
-            );
-          })
-          .join('');
-      }
-
-      document.addEventListener('DOMContentLoaded', function () {
-        const mainEl = document.querySelector('main');
-        const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
-        if (mainEl && !document.getElementById('customMedicinesContainer')) {
-          const box = document.createElement('div');
-          box.id = 'customMedicinesContainer';
-          box.style.marginTop = '12px';
-          if (navEl) {
-            mainEl.insertBefore(box, navEl);
-          } else {
-            mainEl.appendChild(box);
-          }
-        }
-        renderSavedMedicines();
-        syncGreetingName();
-      });
-
-      // مودال Profile
-      const profileModal = document.getElementById('rafiqProfileModal');
-      const closeProfileBtn = document.getElementById('closeRafiqProfile');
-      const profileSummary = document.getElementById('rafiqProfileSummary');
-      const profileForm = document.getElementById('rafiqProfileForm');
-      const nameInput = document.getElementById('rafiqNameInput');
-      const ageInput = document.getElementById('rafiqAgeInput');
-      const genderInput = document.getElementById('rafiqGenderInput');
-      const diagnosisInput = document.getElementById('rafiqDiagnosisInput');
-
-      function renderProfileModal() {
-        const p = getProfileData();
-        nameInput.value = p.name;
-        ageInput.value = p.age;
-        genderInput.value = p.gender;
-        diagnosisInput.value = p.diagnosis;
-
-        profileSummary.innerHTML =
-          '<div><strong>Name:</strong> ' + escapeHtml(p.name) + '</div>' +
-          '<div><strong>Age:</strong> ' + escapeHtml(p.age) + ' years</div>' +
-          '<div><strong>Gender:</strong> ' + escapeHtml(p.gender) + '</div>' +
-          '<div><strong>Diagnosis:</strong> ' + escapeHtml(p.diagnosis) + '</div>';
-      }
-
-      function openProfileModal() {
-        renderProfileModal();
-        if (profileModal) profileModal.style.display = 'flex';
-      }
-
-      function closeProfileModal() {
-        if (profileModal) profileModal.style.display = 'none';
-      }
-
-      if (closeProfileBtn) closeProfileBtn.addEventListener('click', closeProfileModal);
-      if (profileModal) {
-        profileModal.addEventListener('click', function (e) {
-          if (e.target === profileModal) closeProfileModal();
-        });
-      }
-
-      if (profileForm) {
-        profileForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const updated = {
-            name: nameInput.value.trim() || defaultProfile.name,
-            age: ageInput.value.trim() || defaultProfile.age,
-            gender: genderInput.value,
-            diagnosis: diagnosisInput.value.trim() || defaultProfile.diagnosis
-          };
-          localStorage.setItem(PROFILE_KEY, JSON.stringify(updated));
-          syncGreetingName();
-          renderProfileModal();
-          closeProfileModal();
-        });
-      }
-
-      // مودال Reports
-      const reportsModal = document.getElementById('rafiqReportsModal');
-      const closeReportsBtn = document.getElementById('closeRafiqReports');
-      const doneReportsBtn = document.getElementById('doneRafiqReports');
-      const reportsBody = document.getElementById('rafiqReportsBody');
-
-      function renderReportsModal() {
-        const p = getProfileData();
         let meds = [];
         try {
           meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
         } catch (e) {
           meds = [];
         }
+        if (!Array.isArray(meds) || !meds.length) {
+          container.innerHTML = '';
+          return;
+        }
+        container.innerHTML = meds.map(function (med) {
+          return (
+            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+              '<div>' +
+                '<div style="font-weight:700; font-size:14px; color:#0f172a;">' +
+                  escMed(med.name) +
+                  ' <span style="font-weight:600; color:#198754;">(' + escMed(med.dose) + ')</span>' +
+                '</div>' +
+                '<div style="font-size:12px; color:#64748b; margin-top:2px;">' +
+                  escMed(med.frequency) +
+                  (med.time ? ' &bull; ' + escMed(med.time) : '') +
+                  (med.hasPhoto ? ' &bull; Photo' : '') +
+                '</div>' +
+                (med.notes ? '<div style="font-size:11px; color:#64748b; margin-top:2px;">' + escMed(med.notes) + '</div>' : '') +
+              '</div>' +
+              '<button type="button" data-del-med="' + escMed(med.id) + '" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer;">Delete</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
 
-        const count = Array.isArray(meds) ? meds.length : 0;
-        const names = Array.isArray(meds)
-          ? meds.map(function (m) { return m && m.name ? m.name.trim() : ''; }).filter(Boolean)
-          : [];
+      window.refreshRafiqMedicinesList = renderSavedMeds;
 
-        reportsBody.innerHTML =
-          '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:12px 14px;">' +
-            '<div style="font-weight:700; color:#166534; margin-bottom:4px;">Today\'s Adherence: 67%</div>' +
-            '<div style="color:#15803d;">2 of 3 doses taken today</div>' +
-          '</div>' +
-          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; line-height:1.75;">' +
-            '<div><strong>Patient:</strong> ' + escapeHtml(p.name) + '</div>' +
-            '<div><strong>Diagnosis:</strong> ' + escapeHtml(p.diagnosis) + '</div>' +
-            '<div><strong>Saved Medicines:</strong> ' + count + '</div>' +
-            '<div style="font-size:12px; color:#475569; margin-top:4px;">' +
-              escapeHtml(names.length ? names.join(', ') : 'No custom medicines added yet') +
+      document.addEventListener('DOMContentLoaded', function () {
+        const takeBtn = document.getElementById('markTakenBtn');
+        const nextCard = document.getElementById('nextDoseCard');
+        if (takeBtn && nextCard) {
+          takeBtn.addEventListener('click', function () {
+            nextCard.classList.remove('upcoming');
+            nextCard.classList.add('taken');
+            takeBtn.outerHTML = '<span class="status-pill done">Taken ✓</span>';
+          });
+        }
+
+        const mainEl = document.querySelector('main');
+        const navEl = mainEl ? mainEl.querySelector('nav.bottom-nav') : null;
+        if (mainEl && !document.getElementById('customMedicinesContainer')) {
+          const box = document.createElement('div');
+          box.id = 'customMedicinesContainer';
+          box.style.marginTop = '12px';
+          if (navEl) mainEl.insertBefore(box, navEl);
+          else mainEl.appendChild(box);
+        }
+        renderSavedMeds();
+      });
+
+      document.addEventListener('click', function (e) {
+        const del = e.target.closest('[data-del-med]');
+        if (!del) return;
+        const id = del.getAttribute('data-del-med');
+        let meds = [];
+        try {
+          meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+        } catch (err) {
+          meds = [];
+        }
+        const filtered = meds.filter(function (m) { return String(m.id) !== String(id); });
+        localStorage.setItem(MEDS_KEY, JSON.stringify(filtered));
+        renderSavedMeds();
+      });
+    })();
+  </script>
+
+  <!-- 2) سكريبت البروفايل -->
+  <script>
+    (function () {
+      const KEY = 'rafiq_patient_profile_data';
+      const defaults = { name: 'Habiba Khaled', age: '20', gender: 'Female', diagnosis: 'Diabetes' };
+
+      function escP(v) {
+        const d = document.createElement('div');
+        d.textContent = v == null ? '' : String(v);
+        return d.innerHTML;
+      }
+
+      function readProf() {
+        try {
+          return Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}'));
+        } catch (e) {
+          return Object.assign({}, defaults);
+        }
+      }
+
+      function applyName() {
+        const h1 = document.getElementById('dashboardPatientName');
+        if (h1) h1.textContent = readProf().name;
+      }
+
+      window.addEventListener('load', function () {
+        applyName();
+        const modal = document.getElementById('rafiqProfileModal');
+        const openBtn = document.getElementById('navProfileBtn');
+        const closeBtn = document.getElementById('closeRafiqProfile');
+        const summary = document.getElementById('rafiqProfileSummary');
+        const form = document.getElementById('rafiqProfileForm');
+        const nIn = document.getElementById('rafiqNameInput');
+        const aIn = document.getElementById('rafiqAgeInput');
+        const gIn = document.getElementById('rafiqGenderInput');
+        const dIn = document.getElementById('rafiqDiagnosisInput');
+
+        function drawProf() {
+          const p = readProf();
+          if (nIn) nIn.value = p.name;
+          if (aIn) aIn.value = p.age;
+          if (gIn) gIn.value = p.gender;
+          if (dIn) dIn.value = p.diagnosis;
+          if (summary) {
+            summary.innerHTML =
+              '<div><strong>Name:</strong> ' + escP(p.name) + '</div>' +
+              '<div><strong>Age:</strong> ' + escP(p.age) + ' years</div>' +
+              '<div><strong>Gender:</strong> ' + escP(p.gender) + '</div>' +
+              '<div><strong>Diagnosis:</strong> ' + escP(p.diagnosis) + '</div>';
+          }
+        }
+
+        if (openBtn && modal) {
+          openBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            drawProf();
+            modal.style.display = 'flex';
+          });
+        }
+        if (closeBtn && modal) {
+          closeBtn.addEventListener('click', function () { modal.style.display = 'none'; });
+        }
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) modal.style.display = 'none';
+          });
+        }
+        if (form && modal) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const updated = {
+              name: (nIn && nIn.value.trim()) || defaults.name,
+              age: (aIn && aIn.value.trim()) || defaults.age,
+              gender: (gIn && gIn.value) || defaults.gender,
+              diagnosis: (dIn && dIn.value.trim()) || defaults.diagnosis
+            };
+            localStorage.setItem(KEY, JSON.stringify(updated));
+            applyName();
+            drawProf();
+            modal.style.display = 'none';
+          });
+        }
+      });
+    })();
+  </script>
+
+  <!-- 3) سكريبت التقارير -->
+  <script>
+    (function () {
+      function escR(v) {
+        const d = document.createElement('div');
+        d.textContent = v == null ? '' : String(v);
+        return d.innerHTML;
+      }
+
+      window.addEventListener('load', function () {
+        const modal = document.getElementById('rafiqReportsModal');
+        const openBtn = document.getElementById('navReportsBtn');
+        const closeBtn = document.getElementById('closeRafiqReports');
+        const doneBtn = document.getElementById('doneRafiqReports');
+        const body = document.getElementById('rafiqReportsBody');
+
+        function drawReports() {
+          if (!body) return;
+          let prof = { name: 'Habiba Khaled', diagnosis: 'Diabetes' };
+          try {
+            prof = Object.assign({}, prof, JSON.parse(localStorage.getItem('rafiq_patient_profile_data') || '{}'));
+          } catch (e) {}
+
+          let meds = [];
+          try {
+            meds = JSON.parse(localStorage.getItem('rafiq_medicines') || '[]');
+            if (!Array.isArray(meds)) meds = [];
+          } catch (e) {
+            meds = [];
+          }
+
+          const names = meds.map(function (m) { return m && m.name ? m.name.trim() : ''; }).filter(Boolean);
+
+          body.innerHTML =
+            '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:12px 14px;">' +
+              '<div style="font-weight:700; color:#166534; margin-bottom:4px;">Today\'s Adherence: 67%</div>' +
+              '<div style="color:#15803d;">2 of 3 doses taken today</div>' +
             '</div>' +
-          '</div>';
-      }
+            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; line-height:1.75;">' +
+              '<div><strong>Patient:</strong> ' + escR(prof.name) + '</div>' +
+              '<div><strong>Diagnosis:</strong> ' + escR(prof.diagnosis) + '</div>' +
+              '<div><strong>Saved Medicines:</strong> ' + meds.length + '</div>' +
+              '<div style="font-size:12px; color:#475569; margin-top:4px;">' + escR(names.length ? names.join(', ') : 'No custom medicines added yet') + '</div>' +
+            '</div>';
+        }
 
-      function openReportsModal() {
-        renderReportsModal();
-        if (reportsModal) reportsModal.style.display = 'flex';
-      }
-
-      function closeReportsModal() {
-        if (reportsModal) reportsModal.style.display = 'none';
-      }
-
-      if (closeReportsBtn) closeReportsBtn.addEventListener('click', closeReportsModal);
-      if (doneReportsBtn) doneReportsBtn.addEventListener('click', closeReportsModal);
-      if (reportsModal) {
-        reportsModal.addEventListener('click', function (e) {
-          if (e.target === reportsModal) closeReportsModal();
-        });
-      }
-
-      // صفحة الشات وتصوير الروشتة أو إرسال دواء للدكتور
-      const chatPage = document.getElementById('rafiqDoctorChatPage');
-      const closeChatBtn = document.getElementById('closeDoctorChatBtn');
-      const chatForm = document.getElementById('doctorChatForm');
-      const chatMedInput = document.getElementById('chatMedOrRxInput');
-      const chatMsgInput = document.getElementById('ch
+        if (openBtn && modal) {
+          openBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            drawReports();
+            modal.style.display = 'flex';
+          });
+        }
+        if (closeBtn && moda
