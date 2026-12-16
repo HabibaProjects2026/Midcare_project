@@ -725,5 +725,178 @@
     }
   })();
 </script>
+  <!-- كارت إرسال روشتة أو دواء للدكتور -->
+<div id="docApprovalBox" style="max-width: 390px; margin: 12px auto 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; font-family: sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,0.06);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <strong style="font-size:15px; color:#0f172a;">Doctor Approval (Rx / Med)</strong>
+    <button type="button" id="openRxFormBtn" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">+ Send</button>
+  </div>
+
+  <form id="rxApprovalForm" style="display:none; flex-direction:column; gap:8px; margin-bottom:10px; background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
+    <input type="text" id="rxMedName" placeholder="Medicine or Prescription name" required style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+    <input type="text" id="rxDoseTime" placeholder="Dose & Time (e.g. 1 tab - 9:00 AM)" required style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+    <input type="text" id="rxNote" placeholder="Note for doctor (optional)" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;">
+    <button type="submit" style="background:#16a34a; color:#fff; border:none; border-radius:8px; padding:8px; font-size:13px; font-weight:bold; cursor:pointer;">Send to Doctor</button>
+  </form>
+
+  <div id="rxRequestsContainer" style="display:flex; flex-direction:column; gap:8px; font-size:12px;"></div>
+</div>
+
+<script>
+  try {
+    (function () {
+      const KEY = 'rafiq_rx_approvals_v1';
+      const MEDS_KEY = 'rafiq_medicines';
+
+      const openBtn = document.getElementById('openRxFormBtn');
+      const form = document.getElementById('rxApprovalForm');
+      const list = document.getElementById('rxRequestsContainer');
+      const box = document.getElementById('docApprovalBox');
+
+      // حط الكارت فوق الشريط السفلي لو موجود
+      const nav = document.querySelector('nav.bottom-nav');
+      if (box && nav && nav.parentNode) {
+        nav.parentNode.insertBefore(box, nav);
+      }
+
+      function esc(s) {
+        const d = document.createElement('div');
+        d.textContent = s == null ? '' : String(s);
+        return d.innerHTML;
+      }
+
+      function readItems() {
+        try {
+          const data = JSON.parse(localStorage.getItem(KEY) || '[]');
+          return Array.isArray(data) ? data : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeItems(arr) {
+        localStorage.setItem(KEY, JSON.stringify(arr));
+      }
+
+      function render() {
+        if (!list) return;
+        const items = readItems();
+        if (!items.length) {
+          list.innerHTML = '<div style="color:#64748b; text-align:center; padding:6px;">No requests yet. Tap + Send.</div>';
+          return;
+        }
+
+        list.innerHTML = items.map(function (it) {
+          let badge = '<span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:99px; font-weight:bold;">Pending</span>';
+          if (it.status === 'Approved') {
+            badge = '<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:99px; font-weight:bold;">Approved ✓</span>';
+          } else if (it.status === 'Rejected') {
+            badge = '<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:99px; font-weight:bold;">Rejected ✕</span>';
+          }
+
+          const actions = it.status === 'Pending'
+            ? '<div style="display:flex; gap:6px; margin-top:8px;">' +
+                '<button type="button" data-act="approve" data-id="' + esc(it.id) + '" style="flex:1; background:#16a34a; color:#fff; border:none; border-radius:7px; padding:6px; font-weight:bold; cursor:pointer;">Approve</button>' +
+                '<button type="button" data-act="reject" data-id="' + esc(it.id) + '" style="flex:1; background:#dc2626; color:#fff; border:none; border-radius:7px; padding:6px; font-weight:bold; cursor:pointer;">Reject</button>' +
+              '</div>'
+            : '';
+
+          const addBtn = (it.status === 'Approved' && !it.added)
+            ? '<button type="button" data-act="addmed" data-id="' + esc(it.id) + '" style="margin-top:6px; background:#0f172a; color:#fff; border:none; border-radius:7px; padding:6px 10px; font-size:11px; cursor:pointer;">+ Add to Meds</button>'
+            : (it.added ? '<div style="color:#15803d; font-size:11px; margin-top:4px;">Added to Meds ✓</div>' : '');
+
+          return (
+            '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">' +
+                '<strong style="color:#0f172a; font-size:13px;">' + esc(it.name) + '</strong>' +
+                badge +
+              '</div>' +
+              '<div style="color:#475569; margin-top:3px;">' + esc(it.doseTime) + '</div>' +
+              (it.note ? '<div style="color:#334155; margin-top:3px;">Note: ' + esc(it.note) + '</div>' : '') +
+              (it.docReply ? '<div style="color:#0f172a; background:#fff; padding:5px 8px; border-radius:6px; margin-top:5px; border:1px solid #e2e8f0;">Doctor: ' + esc(it.docReply) + '</div>' : '') +
+              actions +
+              addBtn +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      if (openBtn && form) {
+        openBtn.addEventListener('click', function () {
+          form.style.display = (form.style.display === 'none' || !form.style.display) ? 'flex' : 'none';
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('rxMedName').value.trim();
+          const doseTime = document.getElementById('rxDoseTime').value.trim();
+          const note = document.getElementById('rxNote').value.trim();
+          if (!name) return;
+
+          const items = readItems();
+          items.unshift({
+            id: String(Date.now()),
+            name: name,
+            doseTime: doseTime || 'Once daily',
+            note: note,
+            status: 'Pending',
+            docReply: '',
+            added: false
+          });
+          writeItems(items);
+          form.reset();
+          form.style.display = 'none';
+          render();
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-act');
+        const id = btn.getAttribute('data-id');
+        const items = readItems();
+        const idx = items.findIndex(function (x) { return String(x.id) === String(id); });
+        if (idx === -1) return;
+
+        if (act === 'approve') {
+          const reply = window.prompt('Doctor note (optional):', 'Approved');
+          items[idx].status = 'Approved';
+          items[idx].docReply = (reply && reply.trim()) ? reply.trim() : 'Approved';
+          writeItems(items);
+          render();
+        } else if (act === 'reject') {
+          const reply = window.prompt('Reason for rejection (optional):', 'Not suitable right now');
+          items[idx].status = 'Rejected';
+          items[idx].docReply = (reply && reply.trim()) ? reply.trim() : 'Rejected';
+          writeItems(items);
+          render();
+        } else if (act === 'addmed') {
+          try {
+            const meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+            meds.push({
+              id: Date.now(),
+              name: items[idx].name,
+              dose: items[idx].doseTime,
+              frequency: 'Doctor Approved',
+              time: '',
+              notes: items[idx].docReply || 'Approved by doctor',
+              hasPhoto: false
+            });
+            localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
+          } catch (err) {}
+          items[idx].added = true;
+          writeItems(items);
+          render();
+          location.reload();
+        }
+      });
+
+      render();
+    })();
+  } catch (err) {}
+</script>
 </body>
 </html>
