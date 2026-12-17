@@ -84,7 +84,7 @@
           <h4>Dr. Ahmed Mansour</h4>
           <p>Internal Medicine &amp; Chronic Care</p>
         </div>
-        <a href="#" class="chat-btn" aria-label="Message Doctor">💬</a>
+     <a href="#" class="chat-btn" aria-label="Message Doctor" onclick="var m=document.getElementById('doctorChatModal'); if(m){m.style.display='flex';} return false;">💬</a>
       </div>
     </section>
 
@@ -625,9 +625,10 @@
             items[idx].added = true;
             saveChats(items);
             renderChats();
-
-            // تحديث قائمة الأدوية في الصفحة الرئيسية إن وُجدت
-            const container = document.getElementById('customMedicinesContainer');
+ 
+// تحديث قائمة الأدوية في الصفحة الرئيسية إن وُجدت
+            
+          const container = document.getElementById('customMedicinesContainer');
             if (container) {
               try {
                 const meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
