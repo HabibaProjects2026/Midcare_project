@@ -141,7 +141,212 @@
             resolveRequest('✕ Declined • Kept Current Dose', 'declined');
         });
     </script>
+<!-- نافذة عرض مرضى الدكتور والطلبات الواردة من المريض -->
+<div id="docNavPanelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:100000; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; overflow-y:auto;">
+  <div style="width:100%; max-width:390px; background:#ffffff; border-radius:20px; padding:18px; box-shadow:0 20px 50px rgba(0,0,0,0.25); max-height:88vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+      <h3 id="docPanelTitle" style="margin:0; font-size:17px; color:#0f172a;">Doctor Panel</h3>
+      <button type="button" id="closeDocPanelBtn" style="border:none; background:#f1f5f9; border-radius:50%; width:32px; height:32px; font-size:15px; cursor:pointer; color:#334155;">✕</button>
+    </div>
+    <div id="docPanelBody" style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:#1e293b;"></div>
+  </div>
+</div>
 
+<!-- سكريبت مستقل لتشغيل أزرار الشريط السفلي وعرض طلبات المريض عند الدكتور -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const CHAT_KEY = 'rafiq_doctor_chat_v1';
+    const PROFILE_KEY = 'rafiq_patient_profile_data';
+
+    const panelModal = document.getElementById('docNavPanelModal');
+    const panelTitle = document.getElementById('docPanelTitle');
+    const panelBody = document.getElementById('docPanelBody');
+    const closePanelBtn = document.getElementById('closeDocPanelBtn');
+
+    function escDoc(val) {
+      const d = document.createElement('div');
+      d.textContent = val == null ? '' : String(val);
+      return d.innerHTML;
+    }
+
+    function readPatientChatItems() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writePatientChatItems(items) {
+      try {
+        localStorage.setItem(CHAT_KEY, JSON.stringify(items));
+      } catch (e) {
+        const noPhoto = items.map(function (it) {
+          return Object.assign({}, it, { photo: '' });
+        });
+        try {
+          localStorage.setItem(CHAT_KEY, JSON.stringify(noPhoto));
+        } catch (err) {}
+      }
+    }
+
+    function getPatientName() {
+      try {
+        const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+        return (p && p.name) ? String(p.name) : 'Habiba Khaled';
+      } catch (e) {
+        return 'Habiba Khaled';
+      }
+    }
+
+    function openPanel(title, htmlContent) {
+      if (!panelModal || !panelTitle || !panelBody) return;
+      panelTitle.textContent = title;
+      panelBody.innerHTML = htmlContent;
+      panelModal.style.display = 'flex';
+    }
+
+    function closePanel() {
+      if (panelModal) panelModal.style.display = 'none';
+    }
+
+    if (closePanelBtn) {
+      closePanelBtn.addEventListener('click', closePanel);
+    }
+    if (panelModal) {
+      panelModal.addEventListener('click', function (e) {
+        if (e.target === panelModal) closePanel();
+      });
+    }
+
+    function buildPatientsHtml() {
+      const pName = getPatientName();
+      const cards = Array.from(document.querySelectorAll('.patient-card, .monitored-patient, [data-patient]'));
+      if (cards.length > 0) {
+        return cards.map(function (c) {
+          return '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">' + c.innerHTML + '</div>';
+        }).join('');
+      }
+
+      const defaultPatients = [
+        { name: pName, info: 'Diabetes Type 2 • Smart Box Connected', adherence: '94%' },
+        { name: 'Mahmoud Samy', info: 'Hypertension • Missed 1 dose today', adherence: '76%' },
+        { name: 'Noura Adel', info: 'Cardiac Care • All doses on time', adherence: '98%' }
+      ];
+
+      return defaultPatients.map(function (pt) {
+        return (
+          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+            '<div>' +
+              '<div style="font-weight:700; color:#0f172a;">' + escDoc(pt.name) + '</div>' +
+              '<div style="font-size:12px; color:#64748b; margin-top:2px;">' + escDoc(pt.info) + '</div>' +
+            '</div>' +
+            '<span style="background:#dcfce7; color:#166534; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px;">' + escDoc(pt.adherence) + '</span>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function buildRequestsHtml() {
+      const items = readPatientChatItems();
+      const pName = getPatientName();
+
+      if (!items.length) {
+        return (
+          '<div style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:14px; padding:16px; text-align:center; color:#64748b;">' +
+            'No new medicine or prescription requests sent from ' + escDoc(pName) + ' yet.' +
+          '</div>'
+        );
+      }
+
+      return items.map(function (it) {
+        let badge = '<span style="background:#fef3c7; color:#92400e; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;">Pending</span>';
+        if (it.status === 'Approved') {
+          badge = '<span style="background:#dcfce7; color:#166534; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;">Approved ✓</span>';
+        } else if (it.status === 'Rejected') {
+          badge = '<span style="background:#fee2e2; color:#991b1b; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700;">Rejected ✕</span>';
+        }
+
+        const photoBlock = it.photo
+          ? '<img src="' + it.photo + '" alt="Prescription" style="width:100%; max-height:160px; object-fit:cover; border-radius:10px; margin-top:8px; border:1px solid #cbd5e1;">'
+          : '';
+
+        const actionRow = it.status === 'Pending'
+          ? '<div style="display:flex; gap:8px; margin-top:10px;">' +
+              '<button type="button" data-doc-req-act="Approved" data-req-id="' + escDoc(it.id) + '" style="flex:1; background:#16a34a; color:#ffffff; border:none; border-radius:9px; padding:7px; font-weight:700; font-size:12px; cursor:pointer;">✓ Approve</button>' +
+              '<button type="button" data-doc-req-act="Rejected" data-req-id="' + escDoc(it.id) + '" style="flex:1; background:#dc2626; color:#ffffff; border:none; border-radius:9px; padding:7px; font-weight:700; font-size:12px; cursor:pointer;">✕ Reject</button>' +
+            '</div>'
+          : '';
+
+        return (
+          '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px;">' +
+            '<div style="font-size:11px; color:#64748b; margin-bottom:4px;">Patient: <strong>' + escDoc(pName) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+              '<strong style="font-size:14px; color:#0f172a;">' + escDoc(it.title) + '</strong>' +
+              badge +
+            '</div>' +
+            (it.note ? '<div style="margin-top:6px; color:#334155; font-size:12px;">' + escDoc(it.note) + '</div>' : '') +
+            photoBlock +
+            actionRow +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    // أزرار الموافقة والرفض في نافذة طلبات الدكتور
+    if (panelBody) {
+      panelBody.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-doc-req-act]');
+        if (!btn) return;
+        const newStatus = btn.getAttribute('data-doc-req-act');
+        const reqId = btn.getAttribute('data-req-id');
+        const items = readPatientChatItems();
+        const idx = items.findIndex(function (x) { return String(x.id) === String(reqId); });
+        if (idx === -1) return;
+        items[idx].status = newStatus;
+        writePatientChatItems(items);
+        panelBody.innerHTML = buildRequestsHtml();
+      });
+    }
+
+    // ربط أزرار الشريط السفلي في صفحة الدكتور
+    document.addEventListener('click', function (e) {
+      const target = e.target.closest('a, button, .nav-item');
+      if (!target) return;
+      if (target.closest('#docNavPanelModal')) return;
+
+      const label = (target.textContent || '').trim().toLowerCase();
+
+      if (label.includes('overview')) {
+        e.preventDefault();
+        closePanel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (label.includes('patients')) {
+        e.preventDefault();
+        openPanel('Monitored Patients', buildPatientsHtml());
+        return;
+      }
+
+      if (label.includes('requests')) {
+        e.preventDefault();
+        openPanel('Patient Prescription & Med Requests', buildRequestsHtml());
+        return;
+      }
+
+      if (label.includes('logout')) {
+        e.preventDefault();
+        if (window.confirm('Are you sure you want to logout from Doctor Dashboard?')) {
+          window.location.href = 'index.html';
+        }
+      }
+    });
+  });
+            </script>
+    
 </body>
   </html>
   
