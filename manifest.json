@@ -1,0 +1,16 @@
+{
+  "name": "Rafiq Health",
+  "short_name": "Rafiq",
+  "start_url": "./patient-dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#22c55e",
+  "icons": [
+    {
+      "src": "file_0000000006388210bc5d161...",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
