@@ -397,6 +397,95 @@
     });
   });
     </script>
+    <script>
+  (function () {
+    function ensureBox() {
+      var box = document.getElementById('docQuickBox');
+      if (box) return box;
+      box = document.createElement('div');
+      box.id = 'docQuickBox';
+      box.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:2147483647;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+      box.innerHTML =
+        '<div style="width:100%;max-width:380px;background:#fff;border-radius:18px;padding:18px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,0.3);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
+            '<h3 id="docQuickTitle" style="margin:0;font-size:17px;color:#0f172a;"></h3>' +
+            '<button type="button" id="docQuickClose" style="border:none;background:#f1f5f9;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;">✕</button>' +
+          '</div>' +
+          '<div id="docQuickBody" style="font-size:13px;color:#1e293b;display:flex;flex-direction:column;gap:8px;"></div>' +
+        '</div>';
+      document.body.appendChild(box);
+      document.getElementById('docQuickClose').onclick = function () {
+        box.style.display = 'none';
+      };
+      box.onclick = function (e) {
+        if (e.target === box) box.style.display = 'none';
+      };
+      return box;
+    }
+
+    function showPatients() {
+      var box = ensureBox();
+      document.getElementById('docQuickTitle').textContent = 'Monitored Patients';
+      document.getElementById('docQuickBody').innerHTML =
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;"><strong>Habiba Khaled</strong><br><span style="color:#64748b;font-size:12px;">Diabetes Type 2 • 94%</span></div>' +
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;"><strong>Mahmoud Samy</strong><br><span style="color:#64748b;font-size:12px;">Hypertension • 76%</span></div>' +
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;"><strong>Noura Adel</strong><br><span style="color:#64748b;font-size:12px;">Cardiac Care • 98%</span></div>';
+      box.style.display = 'flex';
+    }
+
+    function showRequests() {
+      var box = ensureBox();
+      document.getElementById('docQuickTitle').textContent = 'Patient Requests';
+      var list = [];
+      try {
+        list = JSON.parse(localStorage.getItem('rafiq_doctor_chat_v1') || '[]');
+      } catch (e) {
+        list = [];
+      }
+      if (!Array.isArray(list) || !list.length) {
+        document.getElementById('docQuickBody').innerHTML = '<div style="color:#64748b;text-align:center;padding:12px;">No requests sent from patient yet.</div>';
+      } else {
+        document.getElementById('docQuickBody').innerHTML = list.map(function (item) {
+          return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;">' +
+            '<strong>' + (item.title || 'Request') + '</strong> <span>(' + (item.status || 'Pending') + ')</span>' +
+            (item.note ? '<div style="margin-top:4px;color:#334155;">' + item.note + '</div>' : '') +
+            (item.photo ? '<img src="' + item.photo + '" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:6px;">' : '') +
+          '</div>';
+        }).join('');
+      }
+      box.style.display = 'flex';
+    }
+
+    function hookButtons() {
+      var all = document.querySelectorAll('a, button, div, span, small, li');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        if (el.children.length > 3) continue;
+        var txt = (el.textContent || '').trim().toLowerCase();
+        if (txt === 'patients' || txt === '👥 patients') {
+          el.onclick = function (e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            showPatients();
+            return false;
+          };
+        } else if (txt === 'requests' || txt === '📩 requests') {
+          el.onclick = function (e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            showRequests();
+            return false;
+          };
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hookButtons);
+    } else {
+      hookButtons();
+    }
+    window.addEventListener('load', hookButtons);
+  })();
+    </script>
     
 </body>
   </html>
