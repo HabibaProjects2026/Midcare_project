@@ -1,8 +1,8 @@
 {
   "name": "Rafiq Health",
   "short_name": "Rafiq",
-  "start_url": "./patient-dashboard.html",
-  "scope": "./",
+  "start_url": "/Midcare_project/patient-dashboard.html",
+  "scope": "/Midcare_project/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#22c55e",
