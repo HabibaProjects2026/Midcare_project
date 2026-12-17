@@ -346,6 +346,57 @@
     });
   });
             </script>
+    <script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a, button, .nav-item').forEach(function (el) {
+      var t = (el.textContent || '').trim().toLowerCase();
+      if (t.includes('patients')) {
+        el.onclick = function (e) {
+          e.preventDefault();
+          var m = document.getElementById('docNavPanelModal');
+          var title = document.getElementById('docPanelTitle');
+          var body = document.getElementById('docPanelBody');
+          if (m && title && body) {
+            title.textContent = 'Monitored Patients';
+            body.innerHTML =
+              '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><strong>Habiba Khaled</strong><div style="font-size:12px;color:#64748b;">Diabetes Type 2 • 94%</div></div>' +
+              '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><strong>Mahmoud Samy</strong><div style="font-size:12px;color:#64748b;">Hypertension • 76%</div></div>' +
+              '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><strong>Noura Adel</strong><div style="font-size:12px;color:#64748b;">Cardiac Care • 98%</div></div>';
+            m.style.display = 'flex';
+          }
+          return false;
+        };
+      }
+      if (t.includes('requests')) {
+        el.onclick = function (e) {
+          e.preventDefault();
+          var m = document.getElementById('docNavPanelModal');
+          var title = document.getElementById('docPanelTitle');
+          var body = document.getElementById('docPanelBody');
+          if (m && title && body) {
+            title.textContent = 'Patient Requests';
+            var items = [];
+            try { items = JSON.parse(localStorage.getItem('rafiq_doctor_chat_v1') || '[]'); } catch (err) {}
+            if (!items.length) {
+              body.innerHTML = '<div style="text-align:center;color:#64748b;padding:12px;">No new requests yet.</div>';
+            } else {
+              body.innerHTML = items.map(function (it) {
+                return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">' +
+                  '<strong>' + (it.title || '') + '</strong> ' +
+                  '<span style="font-size:11px;color:#166534;">(' + (it.status || 'Pending') + ')</span>' +
+                  (it.note ? '<div style="font-size:12px;color:#334155;margin-top:4px;">' + it.note + '</div>' : '') +
+                  (it.photo ? '<img src="' + it.photo + '" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin-top:6px;">' : '') +
+                '</div>';
+              }).join('');
+            }
+            m.style.display = 'flex';
+          }
+          return false;
+        };
+      }
+    });
+  });
+    </script>
     
 </body>
   </html>
